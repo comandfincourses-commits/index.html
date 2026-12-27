@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System controls lab</title>
+<meta name="claude:search" content="An interactive classroom lab for US CMA Part 1, Section E.2: system controls, internet security and business continuity. A cutaway bank building opens twelve rooms, each with a simulator, plain-language terms, a real case, an exam trap and check questions. Also has a case study, a full quiz, look-alike comparisons and a searchable glossary. Navy, blue and gold.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1424);--ink:light-dark(#0b1f3a,#eaf0fa);--mute:light-dark(#4b5b73,#a9b8cf);--line:light-dark(#cfd8e6,#2b3d5a);--soft:light-dark(#eaf1ff,#12223b);--blue:light-dark(#1f56d6,#7fa8ff);--navy:#0b1f3a;--gold:#f0bf4c;--ok:light-dark(#0a7a5b,#4fd3aa);--okbg:light-dark(#dcf5ec,#0f3a31);--bad:light-dark(#b3271a,#ff9486);--badbg:light-dark(#fde6e3,#4a1c1a);--hot:light-dark(#fff2d0,#443610)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(4vw,16px,calc((100vw - 1240px)/2))}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(24px,2.6vw,32px);line-height:1.15;font-weight:800;letter-spacing:-.01em;margin:0 0 16px}
+h3{font-size:19px;line-height:1.3;margin:0 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--blue)}
+.mute{color:var(--mute)}
+.navy{background:var(--navy);color:#fff}.navy p{color:#d3def0}
+.soft{background:var(--soft)}
+nav{position:sticky;top:0;z-index:9;background:var(--navy);display:flex;align-items:center;gap:4px;padding:0 max(2vw,8px);overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #2b3d5a}
+nav a{flex:none;color:#c9d6ec;text-decoration:none;font-size:15px;font-weight:600;padding:0 11px;min-height:48px;display:flex;align-items:center;border-bottom:3px solid transparent}
+nav a:first-child{color:#fff;font-weight:800;font-size:17px}
+nav a.on{color:#fff;border-color:var(--gold)}
+nav a.done::after{content:"✓";margin-left:5px;color:var(--gold)}
+button,.btn{font:600 16px/1.25 Figtree,"Segoe UI",sans-serif;min-height:44px;padding:9px 16px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
+button:hover{border-color:var(--blue)}
+button[aria-pressed=true],.btn{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0a1424)}
+.btn{text-decoration:none;display:inline-flex;align-items:center}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,select{font:16px Figtree,"Segoe UI",sans-serif;min-height:44px;width:100%;padding:8px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+input[type=range]{padding:0;accent-color:var(--blue)}
+label{font-weight:600;font-size:15px;display:block}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px)}
+.lab{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:clamp(16px,2.4vw,28px)}
+.msg{border-radius:8px;padding:12px 16px;margin:16px 0 0;background:var(--soft);font-weight:500}
+.msg.ok{background:var(--okbg);color:var(--ok)}.msg.bad{background:var(--badbg);color:var(--bad)}.msg b{font-weight:800}
+.box{border:1.5px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--bg)}
+.box.ok{border-color:var(--ok);background:var(--okbg)}.box.bad{border-color:var(--bad);background:var(--badbg)}.box.hot{background:var(--hot)}
+.big{font-size:26px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.ok-t{color:var(--ok);font-weight:700}.bad-t{color:var(--bad);font-weight:700}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:15px;color:var(--mute)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,56px);margin:0}
+.terms div{padding:14px 0;border-top:1px solid var(--line)}
+.terms dt{font-weight:800;font-size:18px}.terms dd{margin:2px 0 0}.terms dd+dd{color:var(--mute);font-size:16px}
+details{border-top:1px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
+/* building */
+.hero{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.5fr);gap:clamp(20px,3vw,44px);align-items:center}
+.hero .btn{background:var(--gold);border-color:var(--gold);color:#0b1f3a}
+.hero a.txt{color:#fff}
+.roof{height:34px;background:#dfe6f1;clip-path:polygon(7% 0,93% 0,100% 100%,0 100%);display:grid;place-items:center;color:#0b1f3a;font-weight:800;font-size:15px}
+.bldg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;background:#dfe6f1;padding:5px}
+.bldg a{display:block;text-decoration:none;color:#0b1f3a;background:#fff;position:relative;overflow:hidden}
+.bldg svg{display:block;width:100%;height:auto}
+.bldg span{display:block;padding:5px 9px 7px;font-weight:700;font-size:15px;line-height:1.2}
+.bldg a.app span{background:var(--gold)}
+.bldg a:hover span{background:#cfe0ff}.bldg a.app:hover span{background:#ffd97f}
+.ground{height:8px;background:#5d7396}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}.flow>*{flex:1 1 130px}
+.bits{display:flex;gap:6px;flex-wrap:wrap}.bits button{width:46px;padding:0;text-align:center;font-size:20px;font-weight:800}
+.net{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:640px}
+.net button{padding:6px 2px;text-align:center;font-size:14px;min-height:74px}
+.net button.inf{background:var(--badbg);border-color:var(--bad);color:var(--bad)}.net button.mail{background:var(--hot)}
+.net svg{display:block;margin:0 auto 3px;width:34px}
+.bar{height:22px;border-radius:4px;background:var(--line);position:relative;display:flex;overflow:hidden}
+.bar i{display:block;height:100%}.old{background:#8b9bb5}.new{background:var(--blue)}
+.steps{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}.steps button{padding:8px;font-size:14px;min-height:64px}
+.chip{display:inline-block;padding:5px 11px;border-radius:6px;font-weight:700;font-size:15px;background:var(--soft)}
+.chip.ok{background:var(--okbg);color:var(--ok)}.chip.bad{background:var(--badbg);color:var(--bad)}.chip.hot{background:var(--hot)}
+.chip.lost{text-decoration:line-through}
+.mail{border:1.5px solid var(--line);border-radius:10px;overflow:hidden;max-width:680px}.mail button{border:0;border-bottom:1px solid var(--line);border-radius:0;width:100%;font-weight:500;display:block}
+.mail button.hit{background:var(--badbg)}
+.say button{font-size:18px;display:block;width:100%;margin:0 0 8px;font-weight:500}.say button.w{background:var(--badbg);border-color:var(--bad)}.say button.f{background:var(--okbg);border-color:var(--ok)}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.item{font-size:clamp(21px,2.4vw,28px);font-weight:700;line-height:1.25;min-height:2.6em;margin:8px 0 16px;max-width:34ch}
+.lane{min-width:760px;width:100%;height:auto;font:600 14px Figtree,"Segoe UI",sans-serif}
+.lane g[data-k]{cursor:pointer}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:720px){.two,.three,.terms{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}th,td{padding:8px 6px}table{font-size:14px}.bldg span{font-size:13px;padding:4px 6px 6px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute);font-weight:600}}
+@media(prefers-reduced-motion:no-preference){.net button,.box{transition:background .2s}}
+</style>
+</head>
+<body>
+<nav id="nav" aria-label="Rooms"></nav>
+<main id="main"><div class="band navy"><h1>System controls lab</h1><p>Opening the bank.</p></div></main>
+<script>
+{
+/* ---------- CONTENT: edit the wording here ---------- */
+const ROOMS=[
+{id:'basics',nav:'Big picture',t:'Big picture: why computers need controls',
+ one:'A control is anything that stops a mistake or a fraud, finds it, or fixes it.',
+ like:'A bank has guards, locks and rules that protect the whole building. It also has a clerk who checks each cheque. Computer systems need both.',
+ why:'One computer handles thousands of transactions a minute, and a fraud can hide inside the program itself. Records may exist only for a short time. So the risk is larger and harder to see than on paper.',
+ labs:[['General or application?','sortGA'],['Follow the audit trail','trail']],
+ terms:[['General controls','Protect the whole computer environment: people, rules, machines and access.','The locked server room protects every program, not only payroll.'],
+ ['Application controls','Protect the transactions inside one program, at input, processing and output.','The payroll screen refuses 9 working days in a week.'],
+ ['Audit trail','A step-by-step record that links a ledger balance back to its source document, and forward again.','Ledger, journal, batch, voucher, invoice.'],
+ ['Reasonable assurance','Controls reduce risk to an acceptable level. They never give a guarantee.','Two employees can still collude.'],
+ ['Cost and benefit','Do not spend more on a control than the benefit you expect from it.','No one buys a ₹5 lakh safe for ₹50,000 of cash.'],
+ ['Four objectives','Effective and efficient operations, reliable reporting, compliance with laws, and safeguarding of assets.','The same aims as internal control in general.'],
+ ['Five components (COSO)','Control environment, risk assessment, control activities, information and communication, monitoring.','Memory aid: CRIME (Control activities, Risk, Information, Monitoring, Environment).'],
+ ['Threats','Design errors, input errors, stolen data, changed programs, malware, stolen hardware, disasters and sabotage.','Some are accidents and some are deliberate.'],
+ ['Who is responsible?','Management and the board carry the final responsibility for internal control.','Not the IT department and not the external auditor.']],
+ real:['Punjab National Bank, 2018','Staff at a Mumbai branch sent payment guarantees through the SWIFT message system, which was not linked to the bank’s core accounting system. The ledger showed nothing, so the audit trail was broken. The bank first disclosed about ₹11,400 crore.'],
+ trap:'General controls come first. If they are weak, strong application controls cannot be trusted, because someone could simply change the program.',
+ iq:['Why are general controls tested before application controls?','Because application controls live inside programs. If anyone can change the program or the data directly, the checks built into the program prove nothing.']},
+
+{id:'duties',nav:'Duties',t:'Segregation of duties in IT',
+ one:'No single person should be able to commit a fraud and also hide it.',
+ like:'In a bank, the person who approves a loan does not also hand over the cash and write up the ledger.',
+ why:'Someone with unlimited access to the computer, the programs and the data could steal and then erase the evidence.',
+ labs:[['Give one person two jobs','pair'],['Who does what','roles']],
+ terms:[['Keep IT apart from users','Users start and authorise transactions and system changes, in writing. IT only processes them.','IT must never originate or approve a payment.'],
+ ['Custody stays outside IT','No IT person should have access to an asset that the system accounts for.','The programmer must not hold the cheque book.'],
+ ['IT steering committee','Senior managers, user managers and IT representatives who oversee the IT function and report to senior management.','They approve and prioritise new systems.'],
+ ['Rotation of duties','Change people in key processing jobs from time to time, at irregular dates.','A hidden fraud shows up when a new person takes over.'],
+ ['Supervision','Someone checks that the controls are really being followed.','Without it, controls are neglected or bypassed.'],
+ ['Computer operations controls','A system control group monitors production, keeps records, balances input with output and sees that work is finished on time.','It must be independent of computer operations.'],
+ ['Error log','Errors go back to the user department to be corrected. The data control group follows up.','IT does not quietly correct a user’s data.'],
+ ['Collusion','Two or more people work together to defeat a control.','The main limit of segregation of duties.'],
+ ['Written procedures','Policies, manuals, job descriptions, job schedules, operations logs and backup steps are written, approved and kept up to date.','This is the second group of general controls.']],
+ real:['Barings Bank, 1995','Nick Leeson ran the trading desk in Singapore and also controlled the back office that recorded the trades. He hid losses in an error account. The loss reached about £827 million and the bank collapsed.'],
+ trap:'The most critical separation is programmer and computer operator. A programmer may test, but only on copies of data, never on live files.',
+ iq:['A small company has only two IT people. How would you handle segregation of duties?','Use compensating controls: close supervision by a manager, regular review of logs and program changes, rotation, mandatory leave and more frequent reconciliations by the user department.']},
+
+{id:'sdlc',nav:'New systems',t:'Building and changing systems safely',
+ one:'Controls are cheapest when they are planned before the system is built.',
+ like:'Building a house: decide the need, check the budget, draw the plan, build, inspect, move in and maintain. Nobody pours concrete before the plan is approved.',
+ why:'Changing a line on a drawing is cheap. Breaking a finished wall is costly. Software works the same way.',
+ labs:[['The eight stages','stages'],['Four ways to switch over','convert']],
+ terms:[['Feasibility study','Looks at needs, costs, time, risks and whether the technology exists. A flawed project is rejected here.','Senior management approves or rejects.'],
+ ['Tangible and intangible','A cost-benefit study counts both what you can measure and what you cannot.','Hardware cost is tangible. Lost goodwill is intangible.'],
+ ['Conceptual design','What the users expect the system to do: flowcharts, report layouts, data fields.','Memory aid: concept means what.'],
+ ['Physical design','How it will work: hardware, workflow, backups, security, data communication.','Memory aid: physical means how.'],
+ ['Independent testing','A group separate from the developers tries to make the system fail, using correct and incorrect data.','Test vendor software on a computer that is not on the network.'],
+ ['Data conversion controls','Record counts and reconciliations show that all old data moved across.','10,000 customers out, 10,000 customers in.'],
+ ['Documentation','System, program, operating, procedural and user documentation.','Needed to run, repair, audit or rebuild a system.'],
+ ['Change control','Every change is authorised by user management, tested, approved and documented.','The same standard as for a new system.'],
+ ['Vendor updates','Install releases on time. Custom changes must be re-applied, and sometimes rewritten, for each release.','Heavy customisation means you lose the benefit of vendor support.']],
+ real:['TSB Bank, United Kingdom, 2018','TSB moved customers to a new banking platform over one weekend. Up to 1.9 million customers had trouble reaching their accounts. Regulators later fined the bank £48.65 million, pointing to weak testing and planning.'],
+ trap:'Parallel conversion is the safest and usually the most expensive. Direct conversion is the cheapest and the riskiest. Pilot means one location. Phased means one part at a time.',
+ iq:['What role should a finance manager play in an ERP implementation?','Define the reporting and control requirements, approve the design from the user side, test with real accounting cases, reconcile converted balances and sign off before go-live.']},
+
+{id:'input',nav:'Input',t:'Input controls: check the data at the counter',app:1,
+ one:'Most system errors begin at input, because this is where people type.',
+ like:'The bank clerk looks at your slip before accepting it. Is it signed? Is the date right? Do the words and figures agree?',
+ why:'If wrong data goes in, perfect processing still gives a useless answer.',
+ labs:[['Try to fool the form','form']],
+ terms:[['Three groups of input control','Data observation and recording, data transcription, and edit tests.','Watch it, type it, test it.'],
+ ['Feedback mechanism','Someone confirms that the document is correct.','The customer signs the sales order.'],
+ ['Dual observation','More than one employee sees the input document.','A supervisor reviews and approves.'],
+ ['Point-of-sale device','A scanner reads the data, so nobody types it.','A bar code at a supermarket.'],
+ ['Preprinted form','Fixed boxes make sure that nothing is left out.','One box for each digit of the account number.'],
+ ['Preformatted screen','The screen shows the shape of the data.','A date field shown as __/__/____.'],
+ ['Turnaround document','Printed by the computer, completed by a person, then read by the computer again.','The tear-off slip on a bill that comes back with the payment.'],
+ ['Transaction trail and tagging','Each input carries its date, terminal and user.','Very important in real-time systems.'],
+ ['Error correction','Corrections cause new errors, so analyse the report, reverse the wrong entry and then enter the right one.','Often more than one file needs correcting.'],
+ ['Safe inquiry','Searching for a record must never change it.','Typing a second name to search must not rename the first customer.']],
+ real:['Mizuho Securities, Japan, 2005','A trader meant to sell 1 share at ¥610,000. The order entered was 610,000 shares at ¥1. The firm lost about ¥40 billion. A limit or reasonableness check that blocked the order would have stopped it.'],
+ trap:'A limit check compares with a fixed boundary (days cannot exceed 7). A reasonableness check compares with other information or history (pay is normally ₹12,000).',
+ iq:['Which input controls would you want in an accounts payable system?','Validity check on the vendor code, duplicate invoice check, completeness check, limit check linked to approval authority, and matching with the purchase order and goods receipt.']},
+
+{id:'processing',nav:'Processing',t:'Processing controls: nothing lost, nothing added',app:1,
+ one:'Count before, count after, and compare.',
+ like:'A teacher counts 40 students before the bus leaves and 40 when it returns. The number alone tells her whether someone is missing.',
+ why:'Once data is inside the machine nobody can see it move. Totals are how we watch it.',
+ labs:[['Break the batch','batch'],['Cross-foot and zero balance','cross']],
+ terms:[['Batch control total','The total money value of a batch, worked out before and after processing.','Total receipts of ₹52,000.'],
+ ['Hash total','A total of numbers that has no meaning by itself. Useful only for control.','The sum of customer account numbers.'],
+ ['Record count','How many transactions are in the batch.','Five receipts in, five receipts out.'],
+ ['Batch sequence number','Batches are numbered in order, so a missing batch is noticed.','Batch 14 followed by batch 16.'],
+ ['Run-to-run totals','The closing total of one process becomes the opening control total of the next.','Like carrying a balance forward to the next page.'],
+ ['Cross-footing','The sum of the parts must equal the grand total.','Gross pay less deductions equals net pay.'],
+ ['Zero-balance check','A sum that should be zero is tested against zero.','Debits less credits.'],
+ ['Default option','A blank field is filled with a preset value.','Useful, but the default may be wrong. Do not accept it blindly.'],
+ ['Compiler and test data','A compiler finds language errors in a program. Test data finds wrong results.','System testing checks the links between programs.'],
+ ['Two groups','Data access controls when the data is fetched, and data manipulation controls while it is being worked on.','Batch totals sit in the first group, cross-footing in the second.']],
+ real:['Post Office Horizon, United Kingdom','Faults in an accounting system showed cash shortages that did not exist. More than 900 branch operators were convicted between 1999 and 2015. The computer’s total was trusted without proper reconciliation or challenge.'],
+ trap:'If a question adds up account numbers, employee numbers or invoice numbers, the answer is hash total. If it adds up money, it is a batch control total.',
+ iq:['All three control totals agree. Can the batch still be wrong?','Yes. If two customers’ amounts are swapped, all totals still agree. You need reconciliation with source documents or customer statements as well.']},
+
+{id:'output',nav:'Output',t:'Output controls: the right report to the right person',app:1,
+ one:'A correct report in the wrong hands is still a control failure.',
+ like:'The bank checks that the passbook is printed correctly and then hands it only to the account holder.',
+ why:'Output includes cheques, payroll lists and customer data. It can be stolen, misread, or used after half of it went missing.',
+ labs:[['The cheque number test','cheque'],['Who may have the payroll list?','dist']],
+ terms:[['Proof (activity) listing','A detailed list of every change made to master files. It is compared with the batch totals.','It also builds the audit trail.'],
+ ['Output reconciliation','Output totals are matched with input and processing totals, and differences are explained.','Some differences are valid, such as timing.'],
+ ['Suspense account','A control total for items that are waiting for further processing.','Back orders waiting for stock.'],
+ ['Discrepancy report','A list of items that broke a detective control and need investigation.','A list of overdue accounts for the credit manager.'],
+ ['End-of-job marker','A line printed at the end that shows the report is complete.','“End of report, page 12 of 12.”'],
+ ['Upstream resubmission','A corrected item goes through all the original checks again, as if it were new.','Rejected at the counter means back to the start of the queue.'],
+ ['Forms control','Blank cheques and other key forms are prenumbered and locked up.','Blank cheque stock and cheque printers too.'],
+ ['Distribution list','A written list of who may receive each report, with one copy each.','Confidential reports are signed for, or carried by a bonded employee.'],
+ ['Shredding','Confidential reports are destroyed when no longer needed.','This also defeats dumpster diving.'],
+ ['Who supervises?','The data control group supervises output and reviews processing and error logs.','Users review their own output as well.']],
+ real:['Bangladesh Bank, 2016','Thieves sent false payment orders through the SWIFT system and also stopped the printer that normally produced confirmation slips. Staff did not see the output in time, and $81 million was lost.'],
+ trap:'Upstream resubmission is a corrective control. The error report that found the item is a detective control.',
+ iq:['Why is a payroll register treated as a sensitive output?','It holds pay rates and personal identity numbers. A leak causes legal, privacy and morale problems, so distribution is restricted, logged and followed by secure destruction.']},
+
+{id:'access',nav:'Access',t:'Access controls: who may enter, and what they may touch',
+ one:'Physical security protects the machine. Logical security protects the data.',
+ like:'The bank’s front door and guard are physical. Your ATM PIN is logical.',
+ why:'Data can be stolen without anyone entering the building, and a server can be carried away without anyone knowing the password.',
+ labs:[['Least access','matrix'],['Two keys, one payment','dual'],['Deadly embrace','lock']],
+ terms:[['Authentication','Proves who the user is.','Password, card or fingerprint.'],
+ ['Authority levels','A password opens only what the job needs.','An invoicing clerk cannot open the general ledger.'],
+ ['Dual access and dual control','Two people must act independently, at the same time.','Two keys for a bank locker.'],
+ ['Account management','Create, suspend and close accounts properly, and review access rights from time to time.','Close the account on the day a person leaves.'],
+ ['Authorised software only','Use software from known sources, checked for malware first.','No unknown USB drives.'],
+ ['Read-only files and labels','Users can see but not change. Media are labelled outside and inside.','Prevents overwriting the wrong file.'],
+ ['Lockout procedure','A database stops two programs from updating the same record at the same time.','Like one pen for one register.'],
+ ['Biometrics','Identify a person by fingerprint, voice or another personal feature.','Harder to share than a password.'],
+ ['ID badges and visitor log','Colour-coded photo badges, escorts for visitors, magnetic cards that record entry and exit.','Locks and combinations are changed from time to time.'],
+ ['Batch or online?','Batch systems are easier to protect, because only operators touch the files. Online systems can be reached from anywhere.','Online needs stronger passwords, terminal limits and logs.'],
+ ['Protect the documentation','Technical manuals show how to alter data, so access to them is limited.','The librarian controls their release.']],
+ real:['Target, United States, 2013','Attackers stole the login of a refrigeration contractor and used it to enter Target’s network. About 40 million payment cards were exposed. The contractor’s access was a door that led much too far inside.'],
+ trap:'Passwords, encryption and access rights are logical. Locks, badges, guards and biometrics at a door are physical. Hock lists biometrics under physical access to the computer room.',
+ iq:['What is the principle of least privilege?','Each user gets only the access needed for the job, and nothing more. It limits both fraud and the damage from a stolen password.']},
+
+{id:'hardware',nav:'Hardware',t:'Hardware, network and software controls',
+ one:'Machines also make mistakes, so machines check themselves.',
+ like:'When you give a phone number over a call, the other person repeats it back. That is an echo check.',
+ why:'A single changed digit inside a cable can turn ₹1,000 into ₹9,000, and no human will see it happen.',
+ labs:[['Parity check','parity'],['Echo check','echo'],['Checkpoint and rollback','ckpt'],['Address and full stop','route'],['The hidden program','compile']],
+ terms:[['Parity check','An extra bit shows whether a bit changed inside the machine.','Bits inside bytes means parity.'],
+ ['Echo check','The receiver sends the data back, and the sender compares.','Sent back means echo.'],
+ ['Checkpoint and rollback','The system saves a full copy several times an hour. After a failure it returns to that copy and repeats only the later transactions.','Like the last save in a video game.'],
+ ['Routing verification','The header shows the destination, which is verified before and after sending.','The address on an envelope.'],
+ ['Message acknowledgement','A trailer at the end proves that the whole message arrived.','Saying “over” on a walkie-talkie.'],
+ ['Source code and object code','People write source code. A compiler turns it into object code, which the computer runs.','The recipe and the cooked dish.'],
+ ['Compilation date report','Shows when each running program was last compiled, so a secret change stands out.','Reviewed by management and system auditors.'],
+ ['Protecting the computer room','Locked room, temperature and humidity control, smoke and water detectors, fire suppression, alarms and cameras.','Away from flood and fire risks.'],
+ ['Uninterruptible power supply','Battery power that gives time for an orderly shutdown.','It does not run the office all day.'],
+ ['Insurance','The last resort. It pays after a loss and prevents nothing.','It rarely covers the full value of lost service.']],
+ real:['Tokyo Stock Exchange, 1 October 2020','A hardware fault struck a storage device, and the automatic switch to the backup did not work. Trading stopped for the entire day. Having a backup was not enough. It also had to be tested.'],
+ trap:'Header goes with routing (the address). Trailer goes with acknowledgement (the full message). These two are often swapped in the answer options.',
+ iq:['Why should an auditor compare source code with object code?','The computer runs the object code. If someone compiled a secret version, the approved source code looks clean while the running program steals.']},
+
+{id:'types',nav:'Control types',t:'Prevent, detect, correct',
+ one:'Ask one question: does the control act before, after, or to repair?',
+ like:'The lock on your door prevents. The burglar alarm detects. The repair after the break-in corrects.',
+ why:'Prevention is normally cheaper than repair. But no prevention is perfect, so a good system uses all three.',
+ labs:[['Prevent, detect or correct?','sortPDC'],['Feedback or feedforward?','sortFF'],['Find the control points','chart']],
+ terms:[['Preventive','Stops errors and fraud before they occur.','Segregation of duties, job rotation, training, approval, dual access, preformatted input.'],
+ ['Detective','Finds errors and fraud after they occur.','Batch totals, hash totals, check digits, limit checks, reconciliations, exception reports.'],
+ ['Corrective','Fixes what was found.','Upstream resubmission.'],
+ ['Feedback control','Compares actual with desired output and adjusts.','A budget variance report. A thermostat.'],
+ ['Feedforward control','Predicts a problem before it happens and guides people.','A budget. Policies, procedures and rules.'],
+ ['Feedback loop','A system that monitors itself and corrects itself. Also called a cybernetic system.','A mixing machine that adjusts its own recipe.'],
+ ['System flowchart','Shows departments across the top and the flow of work, manual and computer, below.','It makes segregation of duties visible.'],
+ ['Control point','A step where an error or irregularity is likely, so a control is needed.','Every hand-over between departments is a candidate.'],
+ ['How to understand a control','Inquiry, analytical procedures, observation (walk-through) and inspection of documents.','Then use professional judgement.']],
+ real:['Citibank, August 2020','Citibank meant to pay interest on a loan to Revlon but sent almost $900 million of its own money. Three people had approved the payment, so the preventive control failed. A detective control found it the next day, and correction took years in court.'],
+ trap:'Hock lists edit tests such as limit checks, validity checks and check digits as detective, because they find an error already made by the person typing. It also lists the turnaround document as detective.',
+ iq:['Is a budget a feedback or a feedforward control?','The budget itself is feedforward, because it sets the plan in advance. The variance report that compares actual with budget is feedback.']},
+
+{id:'malware',nav:'Cyber threats',t:'Viruses, hackers and how to stop them',
+ one:'Most attacks need one of two things: an open door, or a person who opens it.',
+ like:'A thief can test every window (port scan), listen at the wall (sniffer), or simply phone and pretend to be the manager (social engineering).',
+ why:'A company on the internet is reachable by everyone. At a minimum it needs account management, a firewall, antivirus protection and encryption.',
+ labs:[['Infect the office','infect'],['Port scan and firewall','ports'],['Spot the phishing email','phish'],['Match attack and defence','sortDef']],
+ terms:[['Virus','Runs itself and copies itself, but needs an infected host file to travel.','Like a flu that travels with a person.'],
+ ['Worm','Copies itself from system to system without a host file.','Travels by itself.'],
+ ['Trojan horse','Looks useful but hides harmful code. It does not copy itself.','A funny animation that opens a back door.'],
+ ['Virus hoax','A false warning that persuades you to delete a file your computer needs.','You do the damage yourself.'],
+ ['Firewall','A barrier between internal and external networks. It hides ports and can block outgoing data too.','The best defence against port scans.'],
+ ['Proxy server','A gateway for web requests, with a list of approved sites. It also tests incoming requests.','The reception desk for the internet.'],
+ ['Sniffer','Software that reads all traffic passing on a network. It leaves no damage behind.','Anti-sniffers look for network cards in promiscuous mode. A switched network also helps.'],
+ ['Back door','A hidden way in that skips normal login.','It stays open even after the first hole is closed.'],
+ ['Denial of service','So many requests that real users cannot get in.','A crowd blocking the bank door.'],
+ ['Zombie and botnet','A computer controlled by a hacker, and a network of many such computers.','Used to send spam or viruses.'],
+ ['Keylogger','Records every key pressed and sends it to the hacker.','Steals passwords as you type.'],
+ ['Password cracker, logic bomb, buffer overflow','Guesses passwords. Waits for a set condition, then destroys data. Sends more data than memory can hold.','Three tools, three different methods.'],
+ ['Social engineering and dumpster diving','Tricks people into telling secrets. Searches the rubbish for them.','People and paper, not technology.'],
+ ['Tech support scam and click fraud','A false popup asks you to phone “support”. A rival clicks your paid ads to waste your budget.','No genuine warning asks you to call a number.'],
+ ['Insiders','Employees are a primary source of trouble.','Copying client lists before joining a rival.'],
+ ['Who investigates in the US?','The Cyber Division of the FBI.','Its priorities: intrusions, ransomware, identity theft and online predators.']],
+ real:['WannaCry, May 2017','A ransomware worm spread by itself to more than 200,000 computers in about 150 countries, including hospitals in the United Kingdom. A security update that closed the hole had been available for about two months.'],
+ trap:'Copies itself? If no, it is a Trojan. If yes, does it need a host file? Yes means virus, no means worm.',
+ iq:['What is the weakest link in cyber security?','Usually people. Phishing and social engineering go around the technology, so regular staff training is a control in its own right.']},
+
+{id:'encryption',nav:'Encryption',t:'Encryption: lock the message, not only the door',
+ one:'Encryption does not stop theft of the message. It makes the stolen message useless.',
+ like:'A letter box: anyone can drop a letter in, but only the owner has the key to open it. The slot is the public key and the owner’s key is the private key.',
+ why:'Internet traffic passes through many computers. A sniffer may capture it, so the content must be unreadable.',
+ labs:[['Send a locked message','crypt'],['Why one shared key fails','keys']],
+ terms:[['Encrypt and decrypt','Turn data into code, and turn the code back into data with a key.','An attacker may still see who sent it and who received it.'],
+ ['Secret key system','One key both locks and unlocks. Every pair of people needs a separate key.','Not practical over the internet with thousands of customers.'],
+ ['Public key','Published to everyone. Used to lock messages sent to its owner.','Anyone can use it.'],
+ ['Private key','Kept only by the owner. The only key that unlocks.','If it leaks, the protection is gone.'],
+ ['Certificate Authority','Checks the identity of a company and issues its certificate and keys.','Like a passport office.'],
+ ['Digital certificate','Holds the owner’s name, expiry date, issuer, serial number and the issuer’s digital signature.','A letter of introduction.'],
+ ['SSL','The textbook’s example of public and private keys on secure websites.','In practice its successor, TLS, is used today.'],
+ ['Digital envelope','The encryption key is itself encrypted.','Used for greater privacy in cloud backup.']],
+ real:['TJX Companies, disclosed in 2007','Attackers entered the retailer’s network through a weakly protected store wireless link and captured card data. At least 45.7 million cards were reported exposed. Weak encryption is only a little better than none.'],
+ trap:'To send a secret to Smith, use Smith’s public key. Smith opens it with Smith’s private key. The sender’s own keys are not used for this purpose.',
+ iq:['Explain public key encryption to a non-technical manager.','We give everyone an open padlock and keep the only key. Anyone can lock a box and send it to us, but only we can open it.']},
+
+{id:'recovery',nav:'Recovery',t:'Backup, business continuity and disaster recovery',
+ one:'Assume that the worst day will come, and practise for it.',
+ like:'You keep a photocopy of your passport in a different place. If both are in the same bag, the copy is useless.',
+ why:'Few firms can survive for long without computers. A plan that was never tested is only a hope.',
+ labs:[['Three generations of files','gpc'],['Choose a recovery site','sites']],
+ terms:[['Business continuity planning','Define risks, assess them, create procedures to reduce them, test them and review them.','Wider than disaster recovery.'],
+ ['Transaction log','A copy of every transaction as it is entered.','Backup plus log rebuilds the master file.'],
+ ['Off-site backup','Stored in a secure and distant place. Few people know where.','Test it regularly by restoring from it.'],
+ ['Electronic vaulting','Backup sent electronically to a remote site or the cloud.','Check security, privacy, dependability and data residency laws.'],
+ ['Service level agreement','States what the cloud provider promises, such as copies in more than one data centre.','Read it before you sign.'],
+ ['Fault-tolerant system','Has duplicate parts, so if one fails another takes over.','A plane with two engines.'],
+ ['Grandparent, parent, child','Keep earlier versions of files, off the premises, so that a damaged file can be rebuilt.','Three generations.'],
+ ['Disaster recovery plan','States who does what, which hardware, software and sites to use, and which applications come first.','One leader and one second in command.'],
+ ['Test the plan','Simulate a disaster with typical volumes and record the times. Update the plan when the business changes.','Every team member keeps a current copy at home.']],
+ real:['OVHcloud, Strasbourg, March 2021','A fire destroyed a data centre and damaged the one beside it. Some customers lost data permanently, because their backup was at the same location or they had none.'],
+ trap:'Live data is the difference. Hot has equipment and live data. Warm has equipment but no live data. Cold has only space, power and air conditioning. Mobile is any of these on wheels.',
+ iq:['How would you choose between a hot site and a cold site?','Compare the cost of downtime with the cost of the site. A bank or an exchange needs a hot site. A small manufacturer that can work on paper for a week may accept a cold site.']}
+];
+
+const ROLES={
+analyst:['Systems analyst','Studies needs and designs the system','design how the system works','Programming, or access to hardware, software or data files'],
+programmer:['Programmer','Writes, tests and documents programs','change the program','Access to live data, or to the computers and programs in actual use'],
+operator:['Computer operator','Runs the computers that process data','run live processing','Programming, or changing any program'],
+control:['Data control group','Logs input, reconciles input with output, distributes output and follows up errors','check whether input and output agree','Computer operations, or authorising transactions'],
+convert:['Data conversion operator','Converts and transmits data','enter the data','Access to the library or program documentation, or input and output control'],
+librarian:['Librarian','Keeps documentation, programs and data files, and records who uses them','release the files and programs','Access to equipment'],
+dba:['Database administrator','Controls access to files, program changes and source code details','decide who can open the files','Use of the data for business transactions'],
+user:['User department','Starts and authorises transactions, holds the assets and corrects its own errors','authorise the payment','Processing its own transactions inside IT']};
+const PAIRS={
+'operator+programmer':['bad','The most critical conflict','This person writes a line that sends ₹100 from each account to their own, runs it on live data, and then removes the line. Nobody else ever touches the program.'],
+'programmer+user':['bad','Fraud becomes easy','This person authorises their own loan, then changes the program so that the balance shows as paid.'],
+'control+operator':['bad','The checker checks their own work','This person runs a false batch and then signs the reconciliation that should have found it.'],
+'librarian+programmer':['bad','The program has no guard','This person releases the approved program to themselves, changes it and puts it back. The usage record is also theirs.'],
+'librarian+operator':['bad','Files and machine together','This person can take any file out of the library and run it at night, with nobody recording the use.'],
+'control+user':['bad','No independent check','This person approves a false pay rise and also verifies the signature and batch total.'],
+'control+convert':['bad','The typist approves the typing','This person changes an amount while entering it, then confirms that input and output agree.'],
+'analyst+programmer':['bad','Design and coding in one hand','A weakness can be designed in on purpose and coded in quietly. Nobody compares the program with the design.'],
+'operator+user':['bad','IT is authorising transactions','This person can approve a payment and process it. IT must never start or authorise transactions.'],
+'dba+programmer':['bad','The lock maker has every key','This person gives themselves access to the live files and then changes the program that uses them.']};
+
+const STAGES=[
+['Statement of objectives','Decide why you need a house','A written proposal states the need, scope and timing. A first risk assessment is made.','The IT steering committee reviews the proposal.','The scope keeps growing and approvals take longer.'],
+['Feasibility study','Check the budget and the options','Compare in-house, purchased and outsourced solutions. Do a cost-benefit analysis.','Senior management approves or rejects. A master plan tracks time and cost.','Money is spent on a project that should have been rejected.'],
+['Systems analysis','List what the family needs','Study the current system, its strengths and weaknesses, and the information users need.','User requirements and security requirements are documented and agreed.','The finished system does not support the business and must be redesigned.'],
+['Conceptual design','Draw the rooms','Analysts and users agree flowcharts, report layouts, data fields and audit trails.','Management, users and senior management approve the design.','It will not connect well with existing systems.'],
+['Physical design','Choose bricks, wiring and locks','Decide hardware, workflow, backups, security and communication. Evaluate vendors.','Vendor stability, support and acceptance criteria are checked.','Delays, because the infrastructure is not ready.'],
+['Development and testing','Build it, then inspect it','Write the programs and test them separately and together.','An independent group tests, in an environment close to the live one.','Users find the errors, with real money.'],
+['Implementation and conversion','Move in','Prepare the site, train users, move the data and complete the documentation.','Record counts and reconciliations. Users validate the full system first.','Data is lost in the move and staff cannot use the system.'],
+['Operations and maintenance','Repair and improve','Run, monitor, audit and update the system.','Changes are authorised, tested, approved and documented. Production is separate from development.','Emergency fixes multiply and nobody knows what was changed.']];
+
+const SORTS={
+sortGA:{b:['General','Application'],q:'Does it protect the whole bank, or check one kind of transaction?',i:[
+['The server room is locked and has a fire alarm.',0,'It protects every system in the room.'],
+['The payroll screen rejects 9 days worked in a week.',1,'A limit check inside one program, at input.'],
+['Programmers cannot operate the live computers.',0,'Segregation of duties covers all systems.'],
+['The total of a batch of receipts is compared before and after posting.',1,'A batch control total for one set of transactions.'],
+['The company has a tested disaster recovery plan.',0,'It covers the entire IT environment.'],
+['Only listed managers may collect the payroll report.',1,'A report distribution list is an output control.'],
+['Every program change must be authorised, tested and approved.',0,'Change control is a general operating procedure.'],
+['The system refuses a customer code that does not exist.',1,'A validity check at input.'],
+['All users must have a password with an authority level.',0,'Logical access security is a general control.'],
+['Net pay is recalculated as gross pay less deductions.',1,'Cross-footing is a processing control.']]},
+sortPDC:{b:['Preventive','Detective','Corrective'],q:'Before the error, after it, or to repair it?',i:[
+['Segregation of duties',0,'It stops the opportunity from existing.'],
+['Bank reconciliation',1,'It finds a difference that already exists.'],
+['Upstream resubmission of a corrected entry',2,'It repairs the error and sends it through the checks again.'],
+['Training of employees',0,'Competent people make fewer mistakes.'],
+['Hash total comparison',1,'It shows that something was lost or changed.'],
+['Approval before payment',0,'The payment cannot happen without it.'],
+['Exception report',1,'It lists errors that have already occurred.'],
+['Preformatted input screen',0,'The user is guided before the mistake is made.'],
+['Check digit',1,'It finds a number that was already typed wrongly.'],
+['Dual access control',0,'Two people are needed before the action takes place.'],
+['Suspense account review',1,'It shows items that were not fully processed.'],
+['Job rotation',0,'Hock lists it as preventive, because it discourages fraud.']]},
+sortFF:{b:['Feedback','Feedforward','Preventive'],q:'Look back and adjust, look ahead and warn, or stop it?',i:[
+['The annual budget',1,'It guides action before the period begins.'],
+['A report of variances from budget',0,'It compares actual with planned.'],
+['Regular maintenance of a machine',2,'It stops the breakdown from happening.'],
+['A thermostat that switches the cooling on and off',0,'It measures, compares and adjusts by itself.'],
+['Written policies and procedures',1,'They tell people in advance how things should be done.'],
+['Segregation of duties',2,'It tries to stop the problem from occurring.'],
+['A cash flow forecast that warns of a shortage in March',1,'It predicts a problem while there is time to act.'],
+['An account reconciliation',0,'It gives information on how the system performed.']]},
+sortDef:{b:['Firewall','Antivirus','Encryption','Staff training'],q:'Which is the best first defence?',i:[
+['A hacker scans the company’s computers for open ports.',0,'A good firewall makes the ports invisible.'],
+['Someone captures card numbers as they travel over the internet.',2,'The thief gets only unreadable code.'],
+['An email asks staff to confirm their bank password.',3,'Phishing is defeated by the reader.'],
+['A known worm arrives on a laptop.',1,'Updated antivirus software recognises and disables it.'],
+['A caller says he is from IT and asks for a password.',3,'Social engineering targets people.'],
+['A back-door program tries to send data out of the network.',0,'A firewall can block outgoing traffic too.'],
+['A sniffer reads messages on the office network.',2,'Plain text is exposed, encrypted text is not.'],
+['A popup tells a clerk to phone a support number.',3,'No genuine warning asks for a phone call.']]}};
+
+const CASE=[
+['Kaveri Traders runs its accounts on one server.',0],
+['The server stands in an open corridor beside the pantry.',1,'Physical security. Move it to a locked, monitored room with fire and temperature protection.'],
+['Imran writes the payroll program and also runs it every Friday.',1,'Programmer and operator are combined. This is the most critical conflict in IT.'],
+['Each department head signs the attendance sheets before they go to payroll.',0],
+['The payroll screen accepts any number of days worked.',1,'No limit check. The system should refuse more than 7 days in a week.'],
+['The clerk compares the total hours in the batch before and after processing.',0],
+['When an employee leaves, the login stays active until the year end.',1,'Weak account management. Close the account on the last working day.'],
+['A backup is taken every night and kept in a drawer next to the server.',1,'Backup in the same place as the original. Store it at a secure, remote location and test it.'],
+['Blank cheques are prenumbered and kept in a locked cabinet.',0],
+['The full payroll register is emailed to all supervisors, without encryption.',1,'Two failures: no restricted distribution list, and confidential data sent as plain text.'],
+['Antivirus software was installed three years ago and has not been updated since.',1,'New viruses appear all the time. Without updates, the protection is weak.'],
+['The new sales system was switched on last Monday, straight after the vendor delivered it.',1,'Direct conversion with no independent testing, user validation or parallel run.'],
+['The accountant reconciles the bank balance each month.',0]];
+
+/* correct answer is always first here; the page shuffles the order */
+const QS=[
+['basics','Which of these is a general control?',['Restricting entry to the computer centre','A limit check on overtime hours','A hash total of invoice numbers','A distribution list for the payroll report'],'It protects all systems. The other three belong to one application.'],
+['basics','An auditor cannot trace a ledger balance to its supporting invoices. What is missing?',['An audit trail','A firewall','A parity check','A hot site'],'The audit trail links the ledger to source documents.'],
+['basics','Who has the ultimate responsibility for internal control over information systems?',['Management and the board','The external auditor','The systems analyst','The data control group'],'Others support the system, but the final responsibility is with management and the board.'],
+['duties','Which two functions are the most critical to keep separate?',['Programming and computer operations','Systems analysis and training','Data entry and scanning','Library and archiving'],'Together they allow a person to change a program and run it on live data.'],
+['duties','Who should correct an error found in a sales batch submitted by the sales department?',['The sales department, with the data control group following up','The computer operator','The programmer','The librarian'],'Users own their data. IT does not alter it.'],
+['duties','A programmer needs to test a change to the loan system. What should be used?',['Copies of the records','The live master file at night','The live master file, under supervision','The operator’s login'],'Programmers must never work on live data.'],
+['access','A firm needs two employees to act at the same time before a large transfer is released. This is',['dual control','a validity check','a feedback loop','a hash total'],'Two independent and simultaneous actions are required.'],
+['access','Two programs each hold a record that the other one needs, so neither can continue. This is called',['a deadly embrace','a buffer overflow','a rollback','an echo check'],'The system must decide which transaction goes first.'],
+['access','Which of these is a logical security control?',['A password with an authority level','A colour-coded badge','Bars on the windows','A visitor log'],'The other three are physical controls.'],
+['hardware','The receiving device sends the data back to the sender for comparison. This is',['an echo check','a parity check','a check digit','message acknowledgement'],'Sent back means echo.'],
+['hardware','Which control shows that a complete message was received over a network?',['A trailer label','A header label','A parity bit','A compiler'],'The header gives the address. The trailer marks the end of the message.'],
+['hardware','A system fails at 11:20. The last checkpoint was at 11:15. After rollback, what is reprocessed?',['Only the transactions posted after 11:15','All transactions of the day','Only the transaction in progress at 11:20','Nothing'],'The copy from 11:15 is restored and later transactions are repeated.'],
+['input','A clerk types account 5128 as 5182. Which control is designed to catch this?',['A check digit','A completeness check','An overflow check','A record count'],'Check digits are especially good at catching transposed digits.'],
+['input','A system rejects a state code that is not on its list of approved codes. This is',['a validity check','a limit check','a reasonableness check','key verification'],'Input is matched with an acceptable set of values.'],
+['input','At which stage do most errors in a system arise?',['Input','Processing','Output','Storage'],'Input has the most human involvement.'],
+['processing','The sum of employee ID numbers in a payroll batch is an example of',['a hash total','a batch control total in money','cross-footing','a zero-balance check'],'The sum has no meaning except for control.'],
+['processing','Comparing gross pay less deductions with total net pay is',['cross-footing','a parity check','a record count','a sequence check'],'The components are compared with the grand total.'],
+['processing','The closing total of one process is used as the opening control total of the next. This is',['a run-to-run total','a hash total','a default option','a checkpoint'],'It ties one process to the next.'],
+['output','A corrected transaction is sent through all the original checks again. This is',['upstream resubmission','a rollback','key verification','a proof listing'],'It is treated as a new transaction.'],
+['output','The first blank cheque in the stack is numbered 805, but the system expects 804. What is the first concern?',['A blank cheque may be missing','The printer needs ink','The hash total is wrong','The payroll has been paid twice'],'The gap must be investigated before printing.'],
+['types','Which of these is a corrective control?',['Upstream resubmission','A bank reconciliation','Segregation of duties','A limit check'],'The reconciliation and limit check detect. Segregation prevents.'],
+['types','A budget is an example of',['a feedforward control','a feedback control','a corrective control','an output control'],'It gives guidance before events happen.'],
+['sdlc','The old and new systems both run for two months and the results are compared. This is',['parallel conversion','pilot conversion','phased conversion','direct conversion'],'Running both together is the safest method and usually the most costly.'],
+['sdlc','At which stage can a badly flawed project be rejected before a major investment?',['Feasibility study','Development and testing','Implementation','Maintenance'],'The cost-benefit analysis is a control tool at this stage.'],
+['sdlc','Who should test a newly developed system?',['A group independent of the developers','The programmer who wrote it','The vendor only','The librarian'],'Independent testers try to make the system fail.'],
+['malware','A program copies itself across a network without any host file. It is a',['worm','virus','Trojan horse','logic bomb'],'A virus needs a host file, and a Trojan does not copy itself.'],
+['malware','A free game secretly opens a back door but never copies itself. It is a',['Trojan horse','worm','virus','sniffer'],'No replication means Trojan.'],
+['malware','What is the best defence against phishing?',['Educated employees','A parity check','A cold site','A proxy server'],'The recipient decides whether the attack works.'],
+['encryption','Ronnie sends a confidential order to Smith. Which key should Ronnie use to encrypt it?',['Smith’s public key','Smith’s private key','Ronnie’s private key','Ronnie’s public key'],'Only Smith’s private key can then open it.'],
+['encryption','What is the main disadvantage of a secret key system on the internet?',['Each pair of parties needs its own key','It cannot be decrypted','It needs a Certificate Authority','It works only on local networks'],'With thousands of customers the number of keys becomes impractical.'],
+['recovery','A backup site has equipment and communication links, but current data must be restored to it. It is a',['warm site','hot site','cold site','mirrored data centre'],'No live data means warm.'],
+['recovery','Today’s master file is damaged during updating. What is needed to rebuild it?',['Yesterday’s file and today’s transactions','Only the audit report','The source code','The insurance policy'],'Parent file plus transaction log gives a new child file.'],
+['recovery','Where should members of the disaster recovery team keep a current copy of the plan?',['At home','Only in the server room','Only on the company server','With the external auditor'],'If the office is destroyed, the copy in the office is destroyed too.']];
+
+const PAIRSX=[
+['General control','Protects everything','Application control','Protects one kind of transaction'],
+['Limit check','Fixed boundary: 7 days','Reasonableness check','Compared with history or other data'],
+['Batch control total','Adds money or hours','Hash total','Adds numbers with no meaning'],
+['Parity check','Extra bit, inside the machine','Echo check','Data sent back to the sender'],
+['Header label','Address: routing verification','Trailer label','End: message acknowledgement'],
+['Virus','Needs a host file','Worm','Needs no host file'],
+['Hot site','Live data, ready now','Warm site','Equipment, but no live data'],
+['Feedback','Looks at what happened','Feedforward','Looks at what may happen'],
+['Conceptual design','What it should do','Physical design','How it will do it'],
+['Pilot conversion','One location first','Phased conversion','One part at a time'],
+['Port scanner','Looks for open doors','Sniffer','Reads passing traffic'],
+['Source code','Written by people','Object code','Run by the computer']];
+const MIST=['Calling a password a physical control. It is logical.','Saying that insurance prevents loss. It only pays afterwards.','Thinking that equal batch totals prove every account is right. Swapped amounts still agree.','Choosing the sender’s key in an encryption question. Always use the receiver’s public key.','Saying that segregation of duties eliminates fraud. Collusion can defeat it.','Letting IT correct user data. The user department corrects its own errors.','Calling a Trojan horse a virus. A Trojan does not copy itself.','Accepting a backup that was never restored in a test.'];
+const PLAN=[['1','Big picture and duties',['basics','duties'],'Ask: who in your college could change your marks without being noticed?'],
+['2','Access and hardware',['access','hardware'],'Let one student flip a bit while the class says whether parity finds it.'],
+['3','Input, processing, output',['input','processing','output'],'Challenge the class to get a wrong entry past the form.'],
+['4','Control types and new systems',['types','sdlc'],'Play the prevent, detect, correct sorter by show of hands.'],
+['5','Cyber threats, encryption, recovery',['malware','encryption','recovery'],'Release the worm first, then the virus, then the Trojan.'],
+['6','Case study and full quiz',['case','quiz'],'Groups find the weaknesses, then recommend one control each.']];
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rs=n=>'₹'+Number(n).toLocaleString('en-IN');
+const KEY='sysctl-lab-1';let S={};
+try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const btn=(k,t,on,x='')=>`<button data-k="${k}" ${on==null?'':`aria-pressed="${!!on}"`} ${x}>${t}</button>`;
+const msg=(c,t)=>`<div class="msg ${c}" role="status">${t}</div>`;
+function ui(el,name,init,view,acts){
+  const st=S[name]??=init();
+  const draw=()=>{const k=document.activeElement?.dataset?.k;el.innerHTML=view(st);if(k)[...el.querySelectorAll('[data-k]')].find(x=>x.dataset.k===k)?.focus({preventScroll:true})};
+  el.onclick=e=>{const b=e.target.closest('[data-k]');if(!b||!el.contains(b))return;const [a,...r]=b.dataset.k.split(':');
+    if(a==='reset'){for(const k in st)delete st[k];Object.assign(st,init())}else acts[a]?.(st,...r);save();draw()};
+  el.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('g[data-k]')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}};
+  draw();return{st,draw};
+}
+/* ---------- simulators ---------- */
+const W={};
+function sorter(name){W[name]=el=>{const D=SORTS[name];
+  ui(el,name,()=>({n:0,a:[]}),s=>{
+    const done=s.n>=D.i.length,ok=s.a.filter((x,i)=>x===D.i[i][1]).length;
+    if(done)return `<p class="big">${ok} of ${D.i.length} correct</p><div class="${D.b.length>2?(D.b.length>3?'two':'three'):'two'}">${D.b.map((b,bi)=>`<div><h3>${b}</h3>${D.i.map((x,i)=>x[1]===bi?`<p class="${s.a[i]===bi?'':'bad-t'}">${x[0]}</p>`:'').join('')}</div>`).join('')}</div><p class="mute">Items you missed are in red, under the correct heading.</p>${btn('reset','Play again')}`;
+    const it=D.i[s.n],a=s.a[s.n],an=a!=null;
+    return `<p class="mute">${D.q} &nbsp; Card ${s.n+1} of ${D.i.length}</p><p class="item">${it[0]}</p><div class="row">${D.b.map((b,i)=>btn('pick:'+i,b,an?i===it[1]:null,an?'disabled':'')).join('')}</div>${an?msg(a===it[1]?'ok':'bad',`<b>${a===it[1]?'Correct.':'It is '+D.b[it[1]].toLowerCase()+'.'}</b> ${it[2]}`)+`<div class="row" style="margin-top:14px">${btn('next','Next card')}</div>`:''}`;
+  },{pick:(s,i)=>{s.a[s.n]??=+i},next:s=>{s.n++}})}}
+Object.keys(SORTS).forEach(sorter);
+
+W.trail=el=>{const C=[['General ledger','Sales ₹52,000'],['Journal','Entry 118'],['Batch','Batch 14, 5 items'],['Voucher','Receipt 5021'],['Source document','Signed invoice']];
+ ui(el,'trail',()=>({x:-1}),s=>`<p>An auditor starts at the ledger and walks back to the invoice. Click any record to delete it.</p><div class="flow">${C.map((c,i)=>`<button data-k="del:${i}" class="box ${s.x===i?'bad':s.x<0||i<s.x?'ok':''}"><b>${c[0]}</b><br>${s.x===i?'Record deleted':c[1]}${s.x>=0&&i>s.x?'<br>Cannot be reached':''}</button>`).join('')}</div>${s.x<0?msg('ok','<b>The trail is complete.</b> The ledger balance can be proved from the signed invoice.'):msg('bad',`<b>The trail breaks at “${C[s.x][0].toLowerCase()}”.</b> The balance may be right, but nobody can prove it. The accounting system is no longer reliable.`)+`<div class="row" style="margin-top:14px">${btn('reset','Restore the record')}</div>`}`,{del:(s,i)=>{s.x=+i}})};
+
+W.pair=el=>ui(el,'pair',()=>({p:['programmer','operator']}),s=>{
+ let r='<p class="msg">Choose two jobs for one employee.</p>';
+ if(s.p.length===2){const k=[...s.p].sort().join('+'),h=PAIRS[k],[a,b]=s.p.map(x=>ROLES[x]);
+  r=h?msg('bad',`<b>${h[1]}.</b> ${h[2]}`):msg('bad',`<b>Keep these apart.</b> One person could ${a[2]} and also ${b[2]}. Nobody independent would check the result.`)}
+ return `<p>Pick two jobs for the same employee and see what can go wrong.</p><div class="row">${Object.entries(ROLES).map(([k,v])=>btn('t:'+k,v[0],s.p.includes(k))).join('')}</div>${r}`},
+ {t:(s,k)=>{s.p=s.p.includes(k)?s.p.filter(x=>x!==k):[...s.p,k].slice(-2)}});
+W.roles=el=>{el.innerHTML=`<table class="stack"><thead><tr><th>Job</th><th>What they do</th><th>What they must not have</th></tr></thead><tbody>${Object.values(ROLES).map(r=>`<tr><td data-l="Job"><b>${r[0]}</b></td><td data-l="What they do">${r[1]}</td><td data-l="Must not have">${r[3]}</td></tr>`).join('')}</tbody></table>`};
+
+W.stages=el=>ui(el,'stages',()=>({i:0}),s=>{const x=STAGES[s.i];return `<div class="steps">${STAGES.map((g,i)=>btn('go:'+i,`${i+1}. ${g[0]}`,i===s.i)).join('')}</div><h3 style="font-size:26px;margin:22px 0 14px">${x[0]}</h3><div class="two"><div class="box hot"><b>House building</b><br>${x[1]}</div><div class="box"><b>What happens</b><br>${x[2]}</div><div class="box ok"><b>Key control</b><br>${x[3]}</div><div class="box bad"><b>If you skip it</b><br>${x[4]}</div></div>`},{go:(s,i)=>{s.i=+i}});
+W.convert=el=>{const M={parallel:['Parallel','Old and new run together, and results are compared.','Lowest risk','Highest cost, because work is done twice'],phased:['Phased','The new system arrives one part, or a few locations, at a time.','Medium risk','Takes longer, and old and new parts must work together'],pilot:['Pilot','One branch tries it first. The others wait.','Medium risk','The other branches may differ from the pilot'],direct:['Direct','The old system stops and the new one starts immediately.','Highest risk','Lowest cost, but there is nothing to fall back on']};
+ const seg={parallel:[['b',6],['n',4]],direct:[['o',4],['n',6]]};
+ const rows=k=>['Pune branch','Delhi branch','Chennai branch'].map((b,i)=>{const o=k==='phased'?2+i*2:k==='pilot'?(i?7:2):4;
+  const old=k==='parallel'?60:o*10,st=k==='parallel'?20:o*10;
+  return `<div style="margin:0 0 14px"><b>${b}</b><div class="bar" style="margin:5px 0 3px"><i class="old" style="width:${old}%"></i></div><div class="bar"><i style="width:${st}%"></i><i class="new" style="width:${100-st}%"></i></div></div>`}).join('');
+ ui(el,'convert',()=>({m:'parallel'}),s=>{const m=M[s.m];return `<div class="row">${Object.entries(M).map(([k,v])=>btn('m:'+k,v[0],k===s.m)).join('')}</div><div class="two"><div><p class="big">${m[2]}</p><p>${m[1]}</p><p class="mute">${m[3]}.</p></div><div>${rows(s.m)}<p class="mute"><span class="chip" style="background:#8b9bb5;color:#0b1f3a">Old system</span> <span class="chip" style="background:var(--blue);color:light-dark(#fff,#0a1424)">New system</span> Time runs left to right.</p></div></div>`},{m:(s,k)=>{s.m=k}})};
+
+/* input form */
+const luhn=d=>{let t=0;[...d].reverse().forEach((c,i)=>{let n=+c;if(i%2===0){n*=2;if(n>9)n-=9}t+=n});return(10-t%10)%10};
+const ACC='5128347'+luhn('5128347');
+W.form=el=>{const good={n:'Asha Verma',a:ACC,d:'6',p:'FIN',m:'12000',r:'12000'};
+ const F=[['n','Employee name'],['a','Account number (8 digits)'],['d','Days worked this week'],['p','Department code'],['m','Pay amount in rupees'],['r','Type the amount again']];
+ const P=[['Correct entry',{}],['Leave the name blank',{n:''}],['Name with numbers',{n:'Asha 77'}],['Swap two digits',{a:ACC.slice(0,2)+ACC[3]+ACC[2]+ACC.slice(4)}],['Account too long',{a:ACC+'99'}],['9 days worked',{d:'9'}],['Unknown department',{p:'ABC'}],['Letter O in amount',{m:'12O00',r:'12O00'}],['Extra zero in amount',{m:'120000',r:'120000'}],['Retype differs',{r:'12500'}]];
+ const st=S.form??={...good};
+ const checks=f=>{const num=/^\d+$/;return[
+ ['Completeness check','Every required field is filled',F.every(x=>f[x[0]].trim())],
+ ['Format check','A name holds letters only',!f.n.trim()||!/\d/.test(f.n)],
+ ['Numerical check','Number fields hold only numbers',[f.a,f.d,f.m,f.r].every(x=>!x||num.test(x))],
+ ['Overflow check','Not longer than the field allows (8)',f.a.length<=8],
+ ['Check digit','The last digit agrees with the others',f.a.length!==8||!num.test(f.a)||luhn(f.a.slice(0,7))==f.a[7]],
+ ['Limit check','Days cannot exceed 7',!num.test(f.d)||+f.d<=7],
+ ['Validity check','Department is on the list: FIN, HR, OPS',!f.p.trim()||['FIN','HR','OPS'].includes(f.p.trim().toUpperCase())],
+ ['Reasonableness check','Close to last week’s pay of ₹12,000',!num.test(f.m)||(+f.m>=6000&&+f.m<=18000)],
+ ['Key verification','Both amounts match',f.m===f.r]]};
+ el.innerHTML=`<p>This is a pay entry. Type a mistake, or use a ready-made one, and see which check catches it.</p><div class="row">${P.map((p,i)=>`<button data-p="${i}">${p[0]}</button>`).join('')}</div><div class="two"><div style="display:grid;gap:12px;align-content:start">${F.map(f=>`<label for="f-${f[0]}">${f[1]}<input id="f-${f[0]}" autocomplete="off"></label>`).join('')}</div><div id="chk" aria-live="polite"></div></div>`;
+ const show=()=>{const c=checks(st),b=c.filter(x=>!x[2]);el.querySelector('#chk').innerHTML=c.map(x=>`<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)"><span><b>${x[0]}</b><br><span class="mute">${x[1]}</span></span><span class="${x[2]?'ok-t':'bad-t'}">${x[2]?'Pass':'Stop'}</span></div>`).join('')+msg(b.length?'bad':'ok',b.length?`<b>Entry rejected.</b> Caught by: ${b.map(x=>x[0].toLowerCase()).join(', ')}.`:'<b>Entry accepted.</b> It moves on to processing.')};
+ const fill=()=>F.forEach(f=>{el.querySelector('#f-'+f[0]).value=st[f[0]]});
+ el.oninput=e=>{const k=e.target.id?.slice(2);if(k in good){st[k]=e.target.value;save();show()}};
+ el.onclick=e=>{const b=e.target.closest('[data-p]');if(b){Object.assign(st,good,P[b.dataset.p][1]);save();fill();show()}};
+ fill();show()};
+
+W.batch=el=>{const B=[[1042,'Asha',12000],[1077,'Imran',8500],[1103,'Joseph',15250],[1126,'Meera',6400],[1188,'Ravi',9850]];
+ const X={none:['No fault',b=>b,'All three totals agree. The batch is posted.'],lose:['Lose a receipt',b=>b.filter((_,i)=>i!==3),'Every total changes, so all three controls find it.'],amt:['Change an amount',b=>b.map((r,i)=>i===2?[r[0],r[1],12550]:r),'Only the money total finds it. The count and account numbers are unchanged.'],acc:['Post to the wrong account',b=>b.map((r,i)=>i===2?[1130,'Unknown',r[2]]:r),'Only the hash total finds it. The money and the count are unchanged. This is why hash totals exist.'],dup:['Enter one twice',b=>[...b,b[1]],'Every total changes, so all three controls find it.'],swap:['Swap two amounts',b=>b.map((r,i)=>i===0?[r[0],r[1],8500]:i===1?[r[0],r[1],12000]:r),'No total finds it. Two customers have wrong balances and the batch still agrees. You need reconciliation with source documents.']};
+ const T=b=>[b.reduce((a,r)=>a+r[2],0),b.reduce((a,r)=>a+r[0],0),b.length],t0=T(B);
+ ui(el,'batch',()=>({x:'acc'}),s=>{const a=X[s.x][1](B),t=T(a),same=t.every((v,i)=>v===t0[i]);
+ const tab=(h,b,cmp)=>`<div><h3>${h}</h3><table><thead><tr><th>Account</th><th>Customer</th><th class="n">Amount</th></tr></thead><tbody>${b.map((r,i)=>{const o=B.find(q=>q[0]===r[0]&&q[2]===r[2]),d=cmp&&(!o||i>4);return `<tr class="${d?'bad-t':''}"><td>${r[0]}</td><td>${r[1]}</td><td class="n">${rs(r[2])}</td></tr>`}).join('')}</tbody></table></div>`;
+ return `<p>Five customer receipts go into the computer. Choose what goes wrong inside.</p><div class="row">${Object.entries(X).map(([k,v])=>btn('x:'+k,v[0],k===s.x)).join('')}</div><div class="two">${tab('Before processing',B)}${tab('After processing',a,1)}</div><div class="three" style="margin-top:20px">${[['Batch control total',rs],['Hash total',v=>v],['Record count',v=>v]].map(([n,f],i)=>`<div class="box ${t[i]===t0[i]?'ok':'bad'}"><b>${n}</b><div class="big">${f(t0[i])} ${t[i]===t0[i]?'=':'≠'} ${f(t[i])}</div>${t[i]===t0[i]?'Agrees':'Does not agree'}</div>`).join('')}</div>${msg(s.x==='none'?'ok':'bad',`<b>${s.x==='none'?'Batch posted.':same?'Batch posted, but it is wrong.':'Batch rejected.'}</b> ${X[s.x][2]}`)}`},{x:(s,k)=>{s.x=k}})};
+W.cross=el=>ui(el,'cross',()=>({bad:false}),s=>{const R=[['Asha',30000,4000,26000],['Imran',25000,3000,22000],['Meera',40000,6500,s.bad?35300:33500]],T=[1,2,3].map(c=>R.reduce((a,r)=>a+r[c],0)),z=T[0]-T[1]-T[2];
+ return `<p>In payroll, total gross pay less total deductions must equal total net pay. Then the final difference must be zero.</p><div class="row">${btn('f','Post one net pay wrongly',s.bad)}</div><table><thead><tr><th>Employee</th><th class="n">Gross</th><th class="n">Deductions</th><th class="n">Net</th></tr></thead><tbody>${R.map((r,i)=>`<tr><td>${r[0]}</td><td class="n">${rs(r[1])}</td><td class="n">${rs(r[2])}</td><td class="n ${s.bad&&i===2?'bad-t':''}">${rs(r[3])}</td></tr>`).join('')}<tr><td><b>Total</b></td>${T.map(t=>`<td class="n"><b>${rs(t)}</b></td>`).join('')}</tr></tbody></table><div class="two" style="margin-top:18px"><div class="box ${z?'bad':'ok'}"><b>Cross-footing</b><div class="big">${rs(T[0]-T[1])} ${z?'≠':'='} ${rs(T[2])}</div>Gross less deductions, against net</div><div class="box ${z?'bad':'ok'}"><b>Zero-balance check</b><div class="big">${rs(Math.abs(z))}</div>${z?'Should be zero. Investigate.':'Zero, as expected'}</div></div>`},{f:s=>{s.bad=!s.bad}});
+
+W.cheque=el=>ui(el,'cheque',()=>({x:1}),s=>`<p>Each blank cheque already carries a printed number. The computer also gives a number. The two must match.</p><div class="row">${btn('x:0','All cheques present',s.x==0)}${btn('x:1','Someone took the top cheque',s.x==1)}</div><div class="two">${[0,1,2,3].map(i=>`<div class="box ${s.x?'bad':'ok'}"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>Bharosa Bank (sample)</b><b>Printed no. ${5021+i+s.x}</b></div><div style="border-bottom:1.5px solid currentColor;margin:14px 0 6px">Pay ${['Asha Verma','Imran Shaikh','Joseph Mathew','Meera Iyer'][i]}</div>System no. ${5021+i}</div>`).join('')}</div>${s.x?msg('bad','<b>Stop the print run.</b> The first cheque is 5022, but the system expects 5021. Cheque 5021 is missing and may have been stolen. Every later number is wrong too.'):msg('ok','<b>Print run approved.</b> Printed and system numbers match from the first cheque.')}`,{x:(s,k)=>{s.x=+k}});
+W.dist=el=>{const P=[['HR head',1,'needs it to approve pay'],['Payroll manager',1,'owns the report'],['Sales intern',0,'has no business need'],['Finance controller',1,'needs it to approve the total'],['Reception desk',0,'is an open area'],['IT operator',0,'may process it but has no need to read it']];
+ ui(el,'dist',()=>({p:[]}),s=>{const w=P.filter((x,i)=>s.p.includes(i)&&!x[1]),m=P.filter((x,i)=>!s.p.includes(i)&&x[1]);return `<p>The payroll register shows every salary and identity number. Choose who gets a copy.</p><div class="row">${P.map((x,i)=>btn('t:'+i,x[0],s.p.includes(i))).join('')}</div>${!s.p.length?msg('','Select the people for the distribution list.'):w.length?msg('bad','<b>Confidential data has leaked.</b> '+w.map(x=>`${x[0]} ${x[2]}`).join('. ')+'.'):m.length?msg('','Good so far. Someone with a real need is still missing.'):msg('ok','<b>The list is right.</b> Print one copy for each person, collect a signature, and shred the copies when they are no longer needed.')}`},{t:(s,i)=>{i=+i;s.p=s.p.includes(i)?s.p.filter(x=>x!==i):[...s.p,i]}})};
+
+W.matrix=el=>{const M=['Invoicing','Purchase orders','General ledger','Payroll'],U={inv:['Invoicing clerk',[2,0,0,0]],rec:['Receiving clerk',[0,1,0,0]],gl:['General ledger accountant',[1,1,2,0]],ex:['Employee who left last month',[0,0,0,0]]};
+ ui(el,'matrix',()=>({u:'rec',m:0}),s=>{const u=U[s.u],v=u[1][s.m];return `<p>Log in as someone and try to open a module.</p><div class="row">${Object.entries(U).map(([k,x])=>btn('u:'+k,x[0],k===s.u)).join('')}</div><div class="flow">${M.map((m,i)=>`<button data-k="m:${i}" class="box ${i===s.m?(u[1][i]?'ok':'bad'):''}" aria-pressed="false"><b>${m}</b><br>${i===s.m?['No entry','Read only','Read and update'][u[1][i]]:'Try to open'}</button>`).join('')}</div>${s.u==='ex'?msg('bad','<b>Account closed.</b> The login was cancelled on the last working day, so nothing opens. An old account left active is an easy way in.'):v?msg('ok',`<b>Access granted${v===1?', read only':''}.</b> The ${u[0].toLowerCase()} needs ${M[s.m].toLowerCase()} for the job.`):msg('bad',`<b>Access denied.</b> The ${u[0].toLowerCase()} does not need ${M[s.m].toLowerCase()}. Least access protects the data and the employee.`)}`},{u:(s,k)=>{s.u=k},m:(s,i)=>{s.m=+i}})};
+W.dual=el=>ui(el,'dual',()=>({a:true,b:false}),s=>`<p>A payment of ₹50,00,000 is waiting. Two officers each hold one key.</p><div class="two">${btn('a',`Finance manager’s key<br>${s.a?'Turned':'Not turned'}`,s.a)}${btn('b',`Controller’s key<br>${s.b?'Turned':'Not turned'}`,s.b)}</div>${s.a&&s.b?msg('ok','<b>Payment released.</b> Two people acted independently at the same time.'):msg('bad',`<b>Payment blocked.</b> ${s.a||s.b?'One key is not enough, even for a senior officer.':'Nobody has approved yet.'}`)}`,{a:s=>{s.a=!s.a},b:s=>{s.b=!s.b}});
+W.lock=el=>{const T=['Program A wants to move stock from Record 1 to Record 2. Program B wants to do the opposite.','Program A locks Record 1. This is the lockout procedure, and it is good. Nobody else can change Record 1 now.','Program B locks Record 2.','Program A asks for Record 2 and has to wait. Program B asks for Record 1 and has to wait. Both wait forever. This is the deadly embrace.','The system decides that A goes first. B releases its lock, A finishes, and B then continues with the updated data.'];
+ ui(el,'lock',()=>({n:0}),s=>`<div class="two"><div class="box hot"><b>Program A</b><br>Holds: ${s.n>=1?(s.n===4?'Records 1 and 2':'Record 1'):'nothing'}<br>${s.n===3?'<span class="bad-t">Waiting for Record 2</span>':s.n===4?'<span class="ok-t">Finishing its work</span>':'&nbsp;'}</div><div class="box hot"><b>Program B</b><br>Holds: ${s.n===2||s.n===3?'Record 2':'nothing'}<br>${s.n===3?'<span class="bad-t">Waiting for Record 1</span>':s.n===4?'Next in turn':'&nbsp;'}</div><div class="box ${s.n?'bad':'ok'}"><b>Record 1</b><br>${s.n?'Locked by A':'Free'}</div><div class="box ${s.n>1?'bad':'ok'}"><b>Record 2</b><br>${s.n===2||s.n===3?'Locked by B':s.n===4?'Locked by A':'Free'}</div></div>${msg(s.n===3?'bad':s.n===4?'ok':'',T[s.n])}<div class="row" style="margin-top:14px">${s.n<4?btn('n',s.n===3?'Let the system decide':'Next step'):''}${btn('reset','Start again')}</div>`,{n:s=>{s.n++}})};
+
+W.parity=el=>ui(el,'parity',()=>({f:[]}),s=>{const o=[1,0,0,1,0,1,1],b=o.map((x,i)=>s.f.includes(i)?1-x:x),n=b.reduce((a,x)=>a+x,0),p=0,ok=(n+p)%2===0;
+ return `<p>A computer stores everything as 0s and 1s. The rule here: the number of 1s must be <b>even</b>. An extra parity bit is added to make it so. Click a bit to damage it.</p><div class="bits">${b.map((x,i)=>`<button data-k="f:${i}" aria-label="Bit ${i+1}, value ${x}" ${s.f.includes(i)?'style="background:var(--badbg);border-color:var(--bad)"':''}>${x}</button>`).join('')}<span class="chip hot" style="display:flex;align-items:center">Parity bit ${p}</span></div>${msg(ok&&!s.f.length?'ok':'bad',!s.f.length?`<b>${n} ones, which is even.</b> The data is accepted.`:ok?`<b>${n} ones, which is even, so the check passes. But ${s.f.length} bits are wrong.</b> Two errors cancel each other. No single control is perfect.`:`<b>${n} ones, which is odd.</b> The machine knows that a bit has changed and rejects the data.`)}<div class="row" style="margin-top:14px">${btn('reset','Repair all bits')}</div>`},{f:(s,i)=>{i=+i;s.f=s.f.includes(i)?s.f.filter(x=>x!==i):[...s.f,i]}});
+W.echo=el=>ui(el,'echo',()=>({x:true}),s=>`<p>The branch sends an amount to head office. Head office sends the same data back for comparison.</p><div class="row">${btn('x','Disturb the line',s.x)}</div><div class="three"><div class="box"><b>1. Branch sends</b><div class="big">₹50,000</div></div><div class="box ${s.x?'bad':'ok'}"><b>2. Head office receives</b><div class="big">${s.x?'₹58,000':'₹50,000'}</div></div><div class="box ${s.x?'bad':'ok'}"><b>3. Echo returns to branch</b><div class="big">${s.x?'₹58,000':'₹50,000'}</div></div></div>${s.x?msg('bad','<b>Sent 50,000 but the echo says 58,000.</b> The branch sees the difference and sends the data again.'):msg('ok','<b>Sent and returned data are identical.</b> The transfer is accepted.')}`,{x:s=>{s.x=!s.x}});
+W.ckpt=el=>ui(el,'ckpt',()=>({n:5,cp:3,d:0}),s=>`<p>Post transactions, save a checkpoint, then crash the system. Watch what is lost and what is repeated.</p><div class="row">${btn('post','Post a transaction',null,s.d===1||s.n>=14?'disabled':'')}${btn('cp','Take a checkpoint',null,s.d===1?'disabled':'')}${btn('crash','Crash the system',null,s.d===1?'disabled':'')}${btn('rec','Roll back and recover',null,s.d===1?'':'disabled')}${btn('reset','Start again')}</div><div class="row">${Array.from({length:s.n},(_,i)=>{const sv=i<s.cp;return `<span class="chip ${sv?'ok':s.d===1?'bad lost':s.d===2?'':'hot'}">T${i+1} ${sv?'saved':s.d===1?'lost':s.d===2?'repeated':'not saved yet'}</span>`}).join('')}</div>${s.d===1?msg('bad',`<b>The system is down.</b> The last checkpoint holds ${s.cp} transactions. ${s.n-s.cp} came after it.`):s.d===2?msg('ok',`<b>Recovered.</b> The system returned to the last checkpoint and repeated only ${s.n-s.cp} transaction${s.n-s.cp===1?'':'s'}, not all ${s.n}.`):msg('',`${s.cp} saved at the last checkpoint. ${s.n-s.cp} at risk since then. No posting is allowed while a checkpoint is being taken.`)}`,{post:s=>{if(s.d===2)s.cp=s.n;s.d=0;s.n++},cp:s=>{s.cp=s.n;s.d=0},crash:s=>{if(s.d===2)s.cp=s.cp;s.d=1},rec:s=>{s.d=2}});
+W.route=el=>ui(el,'route',()=>({x:'addr'}),s=>`<p>A message on a network has a header at the start and a trailer at the end.</p><div class="row">${btn('x:none','Send correctly',s.x==='none')}${btn('x:addr','Wrong address',s.x==='addr')}${btn('x:cut','Cut the message',s.x==='cut')}</div><div class="flow"><div class="box ${s.x==='addr'?'bad':'ok'}"><b>Header</b><br>To: ${s.x==='addr'?'Branch 99':'Branch 12'}</div><div class="box" style="flex:2 1 220px"><b>Message</b><br>${s.x==='cut'?'Pay supplier K-204 the amount of …':'Pay supplier K-204 the amount of ₹18,400'}</div><div class="box ${s.x==='cut'?'bad':'ok'}"><b>Trailer</b><br>${s.x==='cut'?'Missing':'End of message'}</div></div>${s.x==='none'?msg('ok','<b>Delivered.</b> The address is valid and the trailer proves that the message is complete.'):s.x==='addr'?msg('bad','<b>Stopped by routing verification.</b> Branch 99 is not a valid destination, so the message is not sent.'):msg('bad','<b>Stopped by message acknowledgement.</b> No trailer arrived, so the receiver knows that part of the message is lost.')}`,{x:(s,k)=>{s.x=k}});
+W.compile=el=>{const T=['The approved recipe (source code) is compiled into the program that runs (object code). They match.','A dishonest programmer copies the source code and adds a line: send ₹1 from each payment to my account.','The changed copy is compiled. The computer now runs the dishonest program.','The changed copy is destroyed. The approved source code looks perfect, and an auditor who reads only the source finds nothing.','The compilation date report shows that the program was compiled on 14 March, but no change was approved after 2 January. The fraud is found.'];
+ ui(el,'compile',()=>({n:0}),s=>`<div class="three"><div class="box ok"><b>Approved source code</b><br>Pay supplier in full<br><span class="mute">Approved 2 January</span></div><div class="box ${s.n===1||s.n===2?'bad':''}"><b>Secret copy</b><br>${s.n===1||s.n===2?'Pay supplier less ₹1<br>Send ₹1 to me':s.n>2?'Destroyed':'None'}</div><div class="box ${s.n>=2?'bad':'ok'}"><b>Running program</b><br>${s.n>=2?(s.n===4?'Compiled 14 March: not approved':'Looks normal from outside'):'Compiled 2 January'}</div></div>${msg(s.n===0||s.n===4?'ok':'bad',T[s.n])}<div class="row" style="margin-top:14px">${s.n<4?btn('n',s.n===3?'Check the compilation dates':'Next step'):''}${btn('reset','Start again')}</div>`,{n:s=>{s.n++}})};
+
+W.chart=el=>{const N=[[110,60,'Employee','signs time sheet','Hours may be false','The supervisor reviews and approves the time sheet. Preventive.'],[110,170,'Supervisor','approves','Batch may be changed on the way','The signed batch form carries a batch control total. Detective.'],[330,170,'Data control','logs the batch','Unauthorised pay changes may slip in','Data control verifies signatures and batch totals before processing. Preventive.'],[550,170,'Operations','runs payroll','Records may be lost or duplicated','Batch total, hash total and record count are recalculated. Detective.'],[330,290,'Data control','reconciles output','Output may not agree with input','Independent reconciliation. Errors go back and are resubmitted upstream. Detective, then corrective.'],[770,290,'Payroll manager','receives register','Salaries may leak','Authorised distribution list, signature on collection, shredding. Preventive.']];
+ ui(el,'chart',()=>({i:2}),s=>{const n=N[s.i],A=[[110,84,110,140],[190,170,246,170],[410,170,466,170],[550,200,414,276],[410,290,686,290]];
+ return `<p>A system flowchart puts departments across the top. Each box is a control point. Click one.</p><div class="scroll"><svg class="lane" viewBox="0 0 880 340" role="group" aria-label="Payroll flowchart by department"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>${['User department','Data control','Computer operations','Payroll office'].map((d,i)=>`<rect x="${i*220+4}" y="0" width="212" height="336" fill="var(--soft)"/><text x="${i*220+110}" y="22" text-anchor="middle" fill="currentColor">${d}</text>`).join('')}${A.map(a=>`<line x1="${a[0]}" y1="${a[1]}" x2="${a[2]}" y2="${a[3]}" stroke="currentColor" stroke-width="2" marker-end="url(#ar)"/>`).join('')}${N.map((b,i)=>`<g data-k="i:${i}" tabindex="0" role="button" aria-label="${b[2]} ${b[3]}"><rect x="${b[0]-80}" y="${b[1]-25}" width="160" height="50" rx="6" fill="${i===s.i?'var(--gold)':'var(--bg)'}" stroke="currentColor" stroke-width="1.5"/><text x="${b[0]}" y="${b[1]-4}" text-anchor="middle" fill="${i===s.i?'#0b1f3a':'currentColor'}">${b[2]}</text><text x="${b[0]}" y="${b[1]+14}" text-anchor="middle" font-weight="400" fill="${i===s.i?'#0b1f3a':'currentColor'}">${b[3]}</text></g>`).join('')}</svg></div><div class="two" style="margin-top:16px"><div class="box bad"><b>What can go wrong</b><br>${n[4]}</div><div class="box ok"><b>Control</b><br>${n[5]}</div></div>`},{i:(s,i)=>{s.i=+i}})};
+
+const pc=`<svg viewBox="0 0 34 28" aria-hidden="true"><rect x="2" y="1" width="30" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 26h10M17 20v6" stroke="currentColor" stroke-width="2.5"/></svg>`;
+W.infect=el=>{const nb=i=>[i-5,i+5,i%5?i-1:-1,i%5<4?i+1:-1].filter(x=>x>=0&&x<15);
+ const I={worm:'A worm entered computer 8. It needs no help. Press “one hour later”.',virus:'An infected file reached the marked computer. Nothing happens until someone opens it. Click that computer.',trojan:'Everyone was offered a free game. Click a computer to install it.'};
+ const init=t=>({t,h:0,av:false,s:Array.from({length:15},(_,i)=>t==='worm'&&i===7?2:t==='virus'&&i===7?1:t==='trojan'?1:0)});
+ const L={worm:['','','Infected'],virus:['Clean','File waiting','Infected'],trojan:['','Game offered','Back door']};
+ ui(el,'infect',()=>init('worm'),s=>{const c=s.s.filter(x=>x===2).length,done=c===15;
+  return `<div class="row">${['worm','virus','trojan'].map(t=>btn('t:'+t,{worm:'Worm',virus:'Virus',trojan:'Trojan horse'}[t],t===s.t)).join('')}${btn('av','Antivirus updated',s.av)}</div><div class="two"><div class="net">${s.s.map((x,i)=>`<button data-k="c:${i}" class="${x===2?'inf':x===1?'mail':''}" aria-label="Computer ${i+1}: ${L[s.t][x]||'Clean'}">${pc}${L[s.t][x]||'Clean'}</button>`).join('')}</div><div><p class="big">${c} of 15 computers infected</p><p>${s.h} hour${s.h===1?'':'s'} passed</p><div class="row">${btn('hr','One hour later',null,done?'disabled':'')}${btn('t:'+s.t,'Start again')}</div>${msg(s.av?'ok':c>1||s.t==='trojan'&&c?'bad':'',s.av?'<b>Antivirus is updated.</b> It recognises the known program, so no new computer is infected. A brand-new one could still get through.':s.note||I[s.t])}</div></div>`},
+ {t:(s,t)=>{delete s.note;Object.assign(s,init(t))},av:s=>{s.av=!s.av},
+  c:(s,i)=>{i=+i;if(s.av||s.s[i]!==1)return;s.s[i]=2;if(s.t==='virus'){nb(i).forEach(j=>{if(!s.s[j])s.s[j]=1});s.note='<b>The file was opened, so the virus ran.</b> Copies went to the neighbours. They too are safe until someone opens the file.'}else s.note='<b>The game works, and a back door opened quietly.</b> Only this computer is affected. A Trojan does not copy itself.'},
+  hr:s=>{s.h++;if(s.t==='worm'){if(s.av)return;const n=[...s.s];s.s.forEach((x,i)=>{if(x===2)nb(i).forEach(j=>{n[j]=2})});s.s=n;s.note='<b>It spread by itself.</b> No host file, and nobody clicked anything.'}else if(s.t==='virus')s.note='<b>Nothing changed.</b> Time alone does not spread a virus. It needs its host file to be opened.';else s.note='<b>Nothing changed.</b> A Trojan does not replicate. It waits on the computer that let it in.'}})};
+W.ports=el=>{const P=[['Web','open'],['Email','open'],['File share','open'],['Remote login','open'],['Printer','closed'],['Database','open']];
+ ui(el,'ports',()=>({fw:false,sc:true}),s=>`<p>A port is a door through which data enters or leaves a computer. A port scanner tries every door.</p><div class="row">${btn('sc','Run the port scan',s.sc)}${btn('fw','Firewall on',s.fw)}</div><div class="flow">${P.map(p=>`<div class="box ${!s.sc?'':s.fw?'ok':p[1]==='open'?'bad':''}"><b>${p[0]}</b><br>${!s.sc?'Not scanned':s.fw?'Invisible':p[1]==='open'?'Open door found':'Closed'}</div>`).join('')}</div>${!s.sc?msg('','Start the scan to see what the hacker sees.'):s.fw?msg('ok','<b>The hacker sees nothing.</b> A properly configured firewall makes the ports invisible, records the attempt and can stop programs inside from sending data out.'):msg('bad','<b>Five open doors found.</b> The hacker will choose one with a known weakness, enter, and leave a back door for next time.')}`,{sc:s=>{s.sc=!s.sc},fw:s=>{s.fw=!s.fw}})};
+W.phish=el=>{const L=[['From: Bharosa Bank &lt;help@bharosa-bank-verify.example&gt;','The address is not the bank’s own domain.'],['Subject: Your account closes TODAY','False urgency, so that you act before you think.'],['Dear Customer,','Your bank knows your name.'],['Thank you for banking with us since your account was opened.',''],['Reply with your account number, password and the code on your card.','No genuine bank asks for a password by email.'],['Or confirm here: bharosa-login.example/verify','A link to a copied website. Type the known address yourself.'],['Open the attached file “Form.exe” for details.','An unexpected attachment, and a program file at that.']];
+ ui(el,'phish',()=>({h:[]}),s=>{const n=s.h.filter(i=>L[i][1]).length,last=s.h.at(-1);return `<p>This is a made-up email for practice. Click every line that should worry you. There are six.</p><div class="mail">${L.map((l,i)=>`<button data-k="h:${i}" class="${s.h.includes(i)&&l[1]?'hit':''}">${l[0]}</button>`).join('')}</div>${last==null?msg('','Start with the sender’s address.'):L[last][1]?msg(n===6?'ok':'bad',`<b>${n} of 6 found.</b> ${L[last][1]}${n===6?' You found them all. Do not reply, do not click, and report it to IT.':''}`):msg('','This line is harmless by itself. It is there to sound friendly.')}<div class="row" style="margin-top:14px">${btn('reset','Clear')}</div>`},{h:(s,i)=>{i=+i;s.h=[...s.h.filter(x=>x!==i),i]}})};
+
+const scram=t=>{const A='QX7K9ZP4RV2MW8TJ6HB3';let h=7;return[...t].map(c=>{h=(h*31+c.codePointAt(0))%9973;return A[h%20]}).join('')};
+W.crypt=el=>{const st=S.crypt??={m:'Order 40 laptops, card 4000 1234',k:'none'};
+ const K={hacker:['Hacker’s own key',0],pub:['Bank’s public key',0],priv:['Bank’s private key',1]};
+ el.innerHTML=`<p>Asha sends a message to the bank. She locks it with the <b>bank’s public key</b>, which anyone can download.</p><label for="cm">Asha’s message<input id="cm" maxlength="60" autocomplete="off"></label><div class="three" style="margin-top:18px"><div class="box ok"><b>1. Asha types</b><p id="c1" style="overflow-wrap:anywhere;margin:6px 0 0"></p></div><div class="box bad"><b>2. What travels, and what a sniffer sees</b><p id="c2" style="overflow-wrap:anywhere;margin:6px 0 0;font-weight:700"></p></div><div class="box" id="c3b"><b>3. Try to open it</b><p id="c3" style="overflow-wrap:anywhere;margin:6px 0 0;font-weight:700"></p></div></div><div class="row" style="margin-top:18px">${Object.entries(K).map(([k,v])=>`<button data-c="${k}">Use the ${v[0].replace('Bank','bank').replace('Hacker','hacker')}</button>`).join('')}</div><div id="c4"></div><p class="mute" style="margin-top:12px">The scrambling here is only an illustration. Real encryption uses very large numbers.</p>`;
+ const sh=()=>{const q=i=>el.querySelector(i),o=K[st.k]?.[1];q('#c1').textContent=st.m;q('#c2').textContent=scram(st.m);q('#c3').textContent=o?st.m:scram(st.m);q('#c3b').className='box '+(o?'ok':'');el.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===st.k));
+ q('#c4').innerHTML=st.k==='none'?msg('','Choose a key to open the message.'):o?msg('ok','<b>Opened.</b> Only the bank’s private key works, and only the bank has it.'):st.k==='pub'?msg('bad','<b>Still locked.</b> The public key can lock but cannot unlock. That is why it is safe to publish.'):msg('bad','<b>Still locked.</b> The hacker can see who sent it and to whom, but not the content.')};
+ el.querySelector('#cm').value=st.m;el.oninput=e=>{if(e.target.id==='cm'){st.m=e.target.value;save();sh()}};el.onclick=e=>{const b=e.target.closest('[data-c]');if(b){st.k=b.dataset.c;save();sh()}};sh()};
+W.keys=el=>{const st=S.keys??={n:20};el.innerHTML=`<p>In a secret key system each pair of people needs its own shared key. In a public key system each person needs only one pair of keys.</p><label for="kn">Number of people who send messages to each other: <span id="kv"></span><input id="kn" type="range" min="2" max="100"></label><div id="kb" style="margin-top:14px"></div>`;
+ const sh=()=>{const a=st.n*(st.n-1)/2,M=4950;el.querySelector('#kv').textContent=st.n;el.querySelector('#kb').innerHTML=[['Secret key system',a,'separate shared keys','var(--bad)'],['Public and private key system',st.n,'key pairs','var(--ok)']].map(r=>`<p style="margin:14px 0 4px"><b>${r[0]}:</b> <span class="big">${r[1].toLocaleString('en-IN')}</span> ${r[2]}</p><div class="bar" style="height:28px"><i style="width:${Math.max(.6,r[1]/M*100)}%;background:${r[3]}"></i></div>`).join('')+msg('','Move the slider to 100. A company with thousands of online customers cannot agree a secret key with each one in advance.')};
+ const k=el.querySelector('#kn');k.value=st.n;el.oninput=()=>{st.n=+k.value;save();sh()};sh()};
+
+W.gpc=el=>{const TX=[3000,-1200,4500,2100,-800,3600];const D=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+ const bal=i=>TX.slice(0,i).reduce((a,x)=>a+x,20000);
+ ui(el,'gpc',()=>({i:2,d:0}),s=>`<p>Each evening, today’s transactions update yesterday’s file and make a new one. The last three files are kept.</p><div class="three">${[2,1,0].map(g=>{const i=s.i-g,bad=!g&&s.d===1;return `<div class="box ${bad?'bad':g?'':'ok'}"><b>${['Child','Parent','Grandparent'][g]}</b> (${D[i]})<div class="big">${bad?'Damaged':rs(bal(i))}</div>${i?`<span class="mute">${D[i]}’s transactions: ${TX[i-1]>0?'+':'−'}${rs(Math.abs(TX[i-1]))}</span>`:'<span class="mute">Opening file</span>'}</div>`}).join('')}</div><div class="row" style="margin-top:16px">${btn('day','Run the next day’s update',null,s.d===1||s.i>=6?'disabled':'')}${btn('dmg','Damage the child file',null,s.d===1?'disabled':'')}${btn('fix','Rebuild it',null,s.d===1?'':'disabled')}${btn('reset','Start again')}</div>${s.d===1?msg('bad','<b>Today’s file is unusable.</b> The parent file and today’s transaction log are safe at another location.'):s.d===2?msg('ok',`<b>Rebuilt.</b> Parent ${rs(bal(s.i-1))} ${TX[s.i-1]>0?'plus':'less'} ${D[s.i]}’s transactions ${rs(Math.abs(TX[s.i-1]))} gives ${rs(bal(s.i))}. If the parent were damaged too, you would start from the grandparent.`):msg('','Run another day and watch the generations move along. Then damage the child.')}`,{day:s=>{s.i++;s.d=0},dmg:s=>{s.d=1},fix:s=>{s.d=2}})};
+W.sites=el=>{const T={hot:['Hot site','A hotel room that is ready, with your clothes already in the cupboard.',[1,1,1,1],'Switch over. The copy is already live.','Bank, stock exchange, airline booking','Most expensive'],warm:['Warm site','A furnished flat. Bring your own clothes.',[1,1,1,0],'Restore the latest backup data, then start.','A company that can wait a short time','Middle'],cold:['Cold site','An empty flat with electricity and water.',[1,0,0,0],'Bring equipment, install lines, restore data, then start.','A company that can work on paper for some days','Cheapest'],mobile:['Mobile site','A caravan. It comes to you, furnished or empty.',[1,null,null,null],'The trailer drives to you. It may be set up as hot, warm or cold.','A company with no second building nearby','Depends on the set-up']};
+ ui(el,'sites',()=>({k:'warm'}),s=>{const t=T[s.k];return `<p>Fire has closed your office. Which standby site have you paid for?</p><div class="row">${Object.entries(T).map(([k,v])=>btn('k:'+k,v[0],k===s.k)).join('')}</div><p class="big" style="max-width:32ch">${t[1]}</p><div class="flow">${['Space, power and cooling','Computer equipment','Communication links','Live, current data'].map((n,i)=>`<div class="box ${t[2][i]===1?'ok':t[2][i]===0?'bad':''}"><b>${n}</b><br>${t[2][i]===1?'Ready':t[2][i]===0?'Missing':'Depends on type'}</div>`).join('')}</div><div class="three" style="margin-top:18px"><div><h3>What you do next</h3><p>${t[3]}</p></div><div><h3>Suits</h3><p>${t[4]}</p></div><div><h3>Cost</h3><p>${t[5]}</p></div></div>`},{k:(s,k)=>{s.k=k}})};
+
+/* ---------- quiz, used in each room and on its own page ---------- */
+const shuf=QS.map((q,i)=>{const p=(i*7+3+(i>>2))%4,o=q[2].slice(1);o.splice(p,0,q[2][0]);return{o,p}});
+const quizView=(s,ids)=>{const n=Math.min(s.n,ids.length),ok=ids.slice(0,ids.length).filter((id,i)=>s.a[i]===shuf[id].p).length;
+ if(n>=ids.length){const miss=ids.filter((id,i)=>s.a[i]!==shuf[id].p),rm=[...new Set(miss.map(i=>QS[i][0]))];return `<p class="big">${ok} of ${ids.length} correct</p>${rm.length?`<p>Revise: ${rm.map(r=>`<a href="#${r}">${ROOMS.find(x=>x.id===r).nav}</a>`).join(', ')}.</p>`:'<p>Every answer is correct.</p>'}${btn('reset','Try again')}`}
+ const id=ids[n],q=QS[id],z=shuf[id],a=s.a[n],an=a!=null;
+ return `<p class="mute">Question ${n+1} of ${ids.length}${ids.length>5?` &nbsp; Score ${ids.slice(0,n+(an?1:0)).filter((d,i)=>s.a[i]===shuf[d].p).length}`:''}</p><p class="item">${q[1]}</p><div class="say">${z.o.map((o,i)=>`<button data-k="a:${i}" class="${an?(i===z.p?'f':i===a?'w':''):''}" ${an?'disabled':''} style="${an?'opacity:1':''}"><b>${'ABCD'[i]}.</b> ${o}</button>`).join('')}</div>${an?msg(a===z.p?'ok':'bad',`<b>${a===z.p?'Correct.':'The answer is '+'ABCD'[z.p]+'.'}</b> ${q[3]}`)+`<div class="row" style="margin-top:14px">${btn('n',n+1<ids.length?'Next question':'See the result')}</div>`:''}`};
+const quiz=(el,name,ids)=>ui(el,name,()=>({n:0,a:[]}),s=>quizView(s,ids),{a:(s,i)=>{s.a[s.n]??=+i},n:s=>{s.n++}});
+
+/* ---------- pictures for the building ---------- */
+const man=(x,y,c='#1f56d6',h=1)=>`<g transform="translate(${x} ${y}) scale(${h})"><circle cx="0" cy="-34" r="9" fill="#a86b45"/><path d="M-9 -36a9 9 0 0 1 18 0q-9 -6 -18 0" fill="#1c2434"/><path d="M-14 0v-12q0-12 14-12t14 12v12z" fill="${c}"/></g>`;
+const desk=(x,y,w=60)=>`<rect x="${x}" y="${y}" width="${w}" height="7" fill="#8a5a34"/><path d="M${x+5} ${y+7}v22M${x+w-5} ${y+7}v22" stroke="#6b4326" stroke-width="5"/>`;
+const mon=(x,y,c='#7fa8ff')=>`<rect x="${x}" y="${y}" width="32" height="22" rx="2" fill="#1c2434"/><rect x="${x+3}" y="${y+3}" width="26" height="16" fill="${c}"/><path d="M${x+16} ${y+22}v6" stroke="#1c2434" stroke-width="4"/>`;
+const belt=`<rect y="88" width="240" height="13" fill="#33435f"/>${[0,1,2,3,4,5,6,7].map(i=>`<circle cx="${15+i*30}" cy="94.5" r="4" fill="#8b9bb5"/>`).join('')}`;
+const slip=(x,y,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect width="30" height="20" fill="#fff" stroke="#33435f" stroke-width="1.5"/><path d="M5 6h20M5 11h13" stroke="#8b9bb5" stroke-width="2"/></g>`;
+const rack=x=>`<rect x="${x}" y="22" width="38" height="86" rx="2" fill="#1c2f50"/>${[0,1,2,3,4].map(i=>`<rect x="${x+4}" y="${28+i*15}" width="30" height="10" fill="#33507f"/><circle cx="${x+9}" cy="${33+i*15}" r="2" fill="#7ff0c5"/><path d="M${x+16} ${33+i*15}h14" stroke="#8fb0e8" stroke-width="2"/>`).join('')}`;
+const PIC={
+basics:['#cfe0ff',`<rect x="18" y="16" width="92" height="58" fill="#fff" stroke="#33435f" stroke-width="3"/><path d="M28 62l18-18 16 9 26-27" fill="none" stroke="#1f56d6" stroke-width="4"/>${man(146,108,'#0b1f3a',1.25)}<path d="M132 82l-24-18" stroke="#0b1f3a" stroke-width="6" stroke-linecap="round"/>${man(188,110,'#c0392b')}${man(218,110,'#0fae83')}`],
+duties:['#ffe6b0',`${desk(14,78)}${mon(28,50)}${man(44,78,'#1f56d6',.01)}${man(92,108,'#1f56d6',1.15)}<rect x="118" y="6" width="7" height="102" fill="#8b9bb5"/><rect x="118" y="6" width="3" height="102" fill="#c4cede"/>${man(150,108,'#c0392b',1.15)}${desk(170,78)}${rack(184).replace(/y="22" width="38" height="86"/,'y="22" width="38" height="56"').replace(/<rect x="\d+" y="(73|88)"[^>]*\/><circle[^>]*\/><path[^>]*\/>/g,'')}`],
+sdlc:['#d9ecdf',`<path d="M30 108V58l44-32 44 32v50z" fill="#f6c9a0"/><path d="M22 62l52-39 52 39" fill="none" stroke="#a8442f" stroke-width="8"/><rect x="62" y="76" width="24" height="32" fill="#6b4326"/><path d="M128 108V34M154 108V34M128 50h26M128 68h26M128 86h26" stroke="#b98524" stroke-width="5"/>${man(188,108,'#f0a020',1.2)}<path d="M172 62a16 12 0 0 1 32 0z" fill="#f0bf4c"/><rect x="204" y="76" width="26" height="18" fill="#fff" stroke="#1f56d6" stroke-width="2"/>`],
+input:['#fff4d8',`${belt}${slip(18,67)}${slip(74,67)}${man(120,88,'#1f56d6',1.2)}<rect x="96" y="72" width="54" height="16" fill="#8a5a34"/>${slip(176,67)}<circle cx="196" cy="42" r="18" fill="#d8efff" stroke="#0b1f3a" stroke-width="5"/><path d="M208 55l14 14" stroke="#0b1f3a" stroke-width="7" stroke-linecap="round"/><path d="M188 42l6 6 11-12" fill="none" stroke="#0a7a5b" stroke-width="4"/>`],
+processing:['#ffeec2',`${belt}<rect x="62" y="22" width="116" height="66" rx="5" fill="#1f56d6"/><path d="M62 27a5 5 0 0 1 5-5h106a5 5 0 0 1 5 5v7H62z" fill="#4d7ff0"/><rect x="78" y="42" width="50" height="24" fill="#0b1f3a"/><text x="103" y="59" text-anchor="middle" font-size="15" font-weight="700" fill="#7ff0c5" font-family="Figtree,sans-serif">5 = 5</text><circle cx="152" cy="54" r="13" fill="#dfe6f1"/><path d="M152 54v-9M152 54l6 5" stroke="#0b1f3a" stroke-width="3"/>${slip(14,67)}${slip(196,67)}`],
+output:['#fff4d8',`${belt}<rect x="20" y="38" width="76" height="50" rx="4" fill="#33435f"/><rect x="32" y="16" width="52" height="26" fill="#fff" stroke="#33435f" stroke-width="2"/><path d="M40 25h34M40 32h24" stroke="#8b9bb5" stroke-width="3"/><rect x="30" y="66" width="56" height="8" fill="#0b1f3a"/>${slip(116,67)}${man(182,88,'#0fae83',1.2)}<rect x="190" y="58" width="26" height="20" fill="#fff" stroke="#33435f" stroke-width="2"/><circle cx="203" cy="68" r="5" fill="#c0392b"/>`],
+access:['#dbe4f2',`<rect x="78" y="12" width="84" height="96" fill="#6b4326"/><rect x="85" y="19" width="70" height="89" fill="#9a683f"/><path d="M120 19v89" stroke="#6b4326" stroke-width="3"/><circle cx="113" cy="66" r="3.5" fill="#f0bf4c"/><circle cx="127" cy="66" r="3.5" fill="#f0bf4c"/>${man(46,108,'#0b1f3a',1.3)}<path d="M33 60q13-13 26 0z" fill="#0b1f3a"/><rect x="172" y="42" width="24" height="34" rx="3" fill="#1c2434"/><path d="M178 50h12M178 57h12M178 64h12" stroke="#7ff0c5" stroke-width="3"/>${man(216,108,'#1f56d6',1.1)}`],
+hardware:['#c3d3ea',`${rack(20)}${rack(66)}${rack(112)}<rect x="168" y="20" width="48" height="24" rx="3" fill="#fff"/><path d="M174 28h36M174 35h36" stroke="#8fb0e8" stroke-width="3"/><path d="M178 50v10M192 50v14M206 50v10" stroke="#fff" stroke-width="3"/><path d="M184 76h20v32h-20z" fill="#c0392b"/><path d="M190 76v-8h10" stroke="#1c2434" stroke-width="4" fill="none"/>`],
+types:['#e4e0f5',`${[0,1,2].map(i=>`<rect x="${20+i*52}" y="14" width="46" height="34" rx="2" fill="#1c2434"/><rect x="${23+i*52}" y="17" width="40" height="28" fill="${['#8fd9c0','#ffd97f','#8fb0ff'][i]}"/>`).join('')}<path d="M37 34v-5a6 6 0 0 1 12 0v5" fill="none" stroke="#0b1f3a" stroke-width="3"/><rect x="34" y="32" width="18" height="11" fill="#0b1f3a"/><path d="M85 40h20M87 38q0-14 8-14t8 14z" fill="#0b1f3a" stroke="#0b1f3a" stroke-width="2"/><path d="M138 40l14-14M150 22l6 6" stroke="#0b1f3a" stroke-width="5" stroke-linecap="round"/>${desk(20,80,150)}${man(94,80,'#5b4bb5',1)}<rect x="20" y="80" width="150" height="8" fill="#8a5a34"/><path d="M196 20l22 9-22 9z" fill="#1c2434"/><path d="M218 12v24" stroke="#1c2434" stroke-width="5"/>`],
+malware:['#27354f',`<rect x="124" y="0" width="30" height="110" fill="#c0563f"/>${[0,1,2,3,4,5,6].map(i=>`<path d="M124 ${i*16}h30M${i%2?134:144} ${i*16}v16" stroke="#f0c0b0" stroke-width="2"/>`).join('')}${[[44,36],[86,64],[36,84]].map(p=>`<g transform="translate(${p})"><path d="M-17-9L17 9M-17 9L17-9M0-17V17" stroke="#ff7a66" stroke-width="3"/><circle r="11" fill="#e8402a"/><circle cx="-4" cy="-2" r="2.4" fill="#fff"/><circle cx="4" cy="-2" r="2.4" fill="#fff"/></g>`).join('')}${mon(180,58,'#7ff0c5')}<path d="M172 88h48" stroke="#8a5a34" stroke-width="6"/>`],
+encryption:['#1c3a5e',`<path d="M0 78h240" stroke="#5d7fb0" stroke-width="12"/><path d="M0 75h240" stroke="#86a8d8" stroke-width="3"/><rect x="76" y="42" width="84" height="54" fill="#fff"/><path d="M76 42l42 30 42-30" fill="#e3ebf8" stroke="#8b9bb5" stroke-width="2"/><path d="M106 66v-9a12 12 0 0 1 24 0v9" fill="none" stroke="#b98524" stroke-width="5"/><rect x="100" y="64" width="36" height="26" rx="3" fill="#f0bf4c"/><circle cx="118" cy="75" r="4" fill="#0b1f3a"/><path d="M118 76v8" stroke="#0b1f3a" stroke-width="3"/><g fill="none" stroke="#f0bf4c" stroke-width="5"><circle cx="196" cy="30" r="9"/><path d="M205 30h26M224 30v9"/></g>`],
+recovery:['#8794ab',`<circle cx="72" cy="58" r="46" fill="#5b6980"/><circle cx="72" cy="56" r="42" fill="#c4cede"/><circle cx="72" cy="56" r="30" fill="#a4b0c6"/><path d="M72 32v48M48 56h48M55 39l34 34M55 73l34-34" stroke="#5b6980" stroke-width="5"/><circle cx="72" cy="56" r="8" fill="#f0bf4c"/>${[0,1,2].map(i=>`<g transform="translate(${144+i*8} ${84-i*26})"><rect width="58" height="22" rx="2" fill="${['#1f56d6','#4d7ff0','#8fb0ff'][i]}"/><circle cx="16" cy="11" r="6" fill="#fff"/><circle cx="42" cy="11" r="6" fill="#fff"/></g>`).join('')}`]};
+const room=r=>`<a href="#${r.id}" class="${r.app?'app':''}"><svg viewBox="0 0 240 110" aria-hidden="true"><rect width="240" height="110" fill="${PIC[r.id][0]}"/>${PIC[r.id][1]}</svg><span>${r.nav}</span></a>`;
+
+/* ---------- pages ---------- */
+const nav=id=>{$('#nav').innerHTML=[['home','Bank map'],...ROOMS.map(r=>[r.id,r.nav]),['case','Case'],['quiz','Quiz'],['revise','Revise']].map(([i,t])=>`<a href="#${i}" class="${i===id?'on':''} ${S.done?.[i]?'done':''}" ${i===id?'aria-current="page"':''}>${t}</a>`).join('');const o=$('#nav .on');if(o)$('#nav').scrollLeft=o.offsetLeft-80};
+const ORDER=['home',...ROOMS.map(r=>r.id),'case','quiz','revise'];
+const label=i=>({home:'Bank map',case:'Case',quiz:'Quiz',revise:'Revise'})[i]||ROOMS.find(r=>r.id===i).nav;
+const pager=id=>{const i=ORDER.indexOf(id),p=ORDER[i-1],n=ORDER[i+1];return `<div class="band pager">${p?`<a class="btn" href="#${p}">Back: ${label(p)}</a>`:'<span></span>'}${n?`<a class="btn" href="#${n}">Next: ${label(n)}</a>`:''}</div>`};
+const link=i=>`<a href="#${i}">${label(i)}</a>`;
+const home=()=>`<div class="band navy"><div class="hero"><div><h1>System controls lab</h1><p style="margin-top:16px;font-size:19px">US CMA Part 1, Section E.2. The whole chapter happens inside one bank. Open a room, break something, and see which control catches it.</p><p>Gold rooms check each transaction (application controls). All the other rooms protect the whole bank (general controls and the ideas behind them).</p><p style="display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:20px"><a class="btn" href="#basics">Start the tour</a><a class="txt" href="#quiz">Go to the quiz</a></p></div><div><div class="roof">Bharosa Bank</div><div class="bldg">${ROOMS.map(room).join('')}</div><div class="ground"></div></div></div></div>
+<div class="band"><h2>The chapter on one page</h2><div class="two"><div><h3 style="font-size:24px">General controls</h3><p class="mute">Protect the whole computer environment</p><dl class="terms" style="grid-template-columns:minmax(0,1fr)"><div><dt>Organisation and operation</dt><dd>Steering committee, segregation of duties, supervision, data control group. ${link('duties')}</dd></div><div><dt>General operating procedures</dt><dd>Written policies, job schedules, system development and change. ${link('sdlc')}</dd></div><div><dt>Software, hardware and access</dt><dd>${['hardware','access','malware','encryption','recovery'].map(link).join(', ')}</dd></div></dl></div><div><h3 style="font-size:24px">Application controls</h3><p class="mute">Check each transaction inside one program</p><dl class="terms" style="grid-template-columns:minmax(0,1fr)"><div><dt>Input</dt><dd>Data observation and recording, data transcription, edit tests. ${link('input')}</dd></div><div><dt>Processing</dt><dd>Data access controls, data manipulation controls. ${link('processing')}</dd></div><div><dt>Output</dt><dd>Validating results, printed output controls. ${link('output')}</dd></div></dl></div></div></div>
+<div class="band soft"><h2>A plan for six classes of 60 minutes</h2><table class="stack"><thead><tr><th>Class</th><th>Topic</th><th>Rooms</th><th>Try this</th></tr></thead><tbody>${PLAN.map(p=>`<tr><td data-l="Class"><b>${p[0]}</b></td><td data-l="Topic"><b>${p[1]}</b></td><td data-l="Rooms">${p[2].map(link).join(', ')}</td><td data-l="Try this">${p[3]}</td></tr>`).join('')}</tbody></table><p style="margin-top:20px">In each room: ask the class to predict, run the simulator, then read the terms. Finish with the check questions. The left and right arrow keys move between rooms.</p><p class="mute">Section E carries 15% of the CMA Part 1 exam. This lab is written in simple words to support study units 8 to 10 of the Hock Part 1 text, and does not replace it. Bharosa Bank and all people in the simulators are fictional.</p></div>`;
+const roomPage=r=>`<div class="band navy"><h1>${r.t}</h1><p style="font-size:21px;margin-top:14px;color:#fff">${r.one}</p><div class="two" style="margin-top:14px"><p><b style="color:var(--gold)">Think of it like this.</b> ${r.like}</p><p><b style="color:var(--gold)">Why it matters.</b> ${r.why}</p></div></div>
+<div class="band soft"><h2>Try it</h2>${r.labs.length>1?`<div class="row" id="tabs">${r.labs.map((l,i)=>`<button data-t="${i}">${l[0]}</button>`).join('')}</div>`:''}<div class="lab" id="lab"></div></div>
+<div class="band"><h2>Words to know</h2><dl class="terms">${r.terms.map(t=>`<div><dt>${t[0]}</dt><dd>${t[1]}</dd><dd>${t[2]}</dd></div>`).join('')}</dl></div>
+<div class="band soft"><div class="three"><div><h2>It really happened</h2><h3>${r.real[0]}</h3><p>${r.real[1]}</p><p class="mute">Based on public reports.</p></div><div><h2>Exam trap</h2><p>${r.trap}</p></div><div><h2>Interview question</h2><details><summary>${r.iq[0]}</summary><p>${r.iq[1]}</p></details></div></div></div>
+<div class="band"><h2>Check yourself</h2><div id="q"></div></div>`;
+const casePage=()=>`<div class="band navy"><h1>Case study: Kaveri Traders</h1><p style="font-size:20px;margin-top:14px">You are the new management accountant. Click each statement that shows a control weakness. There are ${CASE.filter(c=>c[1]).length}.</p></div><div class="band"><div id="case"></div></div><div class="band soft"><h2>For group discussion</h2><p>1. Rank the three most urgent weaknesses. Explain the likely loss from each.</p><p>2. For each one, recommend one preventive and one detective control.</p><p>3. The owner says, “We cannot afford all this.” Use cost and benefit to decide what should come first.</p><p>4. Draw a system flowchart of the payroll process after your changes.</p></div>`;
+const revise=()=>`<div class="band navy"><h1>Revise in one sitting</h1><p style="margin-top:14px;font-size:20px">Look-alike terms, common mistakes and every term in the chapter.</p></div><div class="band"><h2>Do not mix these up</h2><table class="stack"><thead><tr><th>This</th><th>means</th><th>But this</th><th>means</th></tr></thead><tbody>${PAIRSX.map(p=>`<tr><td data-l="This"><b>${p[0]}</b></td><td data-l="means">${p[1]}</td><td data-l="But this"><b>${p[2]}</b></td><td data-l="means">${p[3]}</td></tr>`).join('')}</tbody></table></div><div class="band soft"><h2>Common mistakes</h2><div class="two">${MIST.map(m=>`<p>${m}</p>`).join('')}</div></div><div class="band"><h2>Find a term</h2><label for="gs">Search<input id="gs" type="search" placeholder="For example: hash" autocomplete="off"></label><p id="gc" class="mute" style="margin-top:12px" role="status"></p><dl class="terms" id="gl"></dl></div>`;
+
+const G=ROOMS.flatMap(r=>r.terms.map(t=>[...t,r.id])).sort((a,b)=>a[0].localeCompare(b[0]));
+function show(){
+ let id=location.hash.slice(1);if(!ORDER.includes(id))id='home';
+ (S.done??={});if(ROOMS.some(r=>r.id===id))S.done[id]=1;save();nav(id);
+ const r=ROOMS.find(x=>x.id===id);
+ $('#main').innerHTML=(id==='home'?home():id==='case'?casePage():id==='quiz'?`<div class="band navy"><h1>Full chapter quiz</h1><p style="margin-top:14px;font-size:20px">${QS.length} original questions in exam style. Good for the projector: read, vote, reveal.</p></div><div class="band"><div id="q"></div></div>`:id==='revise'?revise():roomPage(r))+pager(id);
+ if(r){const run=i=>{S['tab-'+id]=i;save();document.querySelectorAll('#tabs button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));const old=$('#lab'),el=old.cloneNode(false);old.replaceWith(el);W[r.labs[i][1]](el)};
+  $('#tabs')?.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)run(+b.dataset.t)});run(S['tab-'+id]||0);
+  quiz($('#q'),'q-'+id,QS.flatMap((q,i)=>q[0]===id?[i]:[]))}
+ if(id==='quiz')quiz($('#q'),'quiz',QS.map((_,i)=>i));
+ if(id==='case'){const tot=CASE.filter(c=>c[1]).length;ui($('#case'),'case',()=>({p:[],l:null}),s=>{const f=s.p.filter(i=>CASE[i][1]).length;return `<p class="big">${f} of ${tot} weaknesses found</p><div class="say">${CASE.map((c,i)=>`<button data-k="c:${i}" class="${s.p.includes(i)?(c[1]?'w':'f'):''}">${c[0]}${s.p.includes(i)?`<br><b>${c[1]?c[2]:'This is a sound practice, or simply a fact.'}</b>`:''}</button>`).join('')}</div>${f===tot?msg('ok','<b>You found them all.</b> Now recommend what to repair first.'):''}<div class="row" style="margin-top:14px">${btn('reset','Clear and start again')}</div>`},{c:(s,i)=>{i=+i;if(!s.p.includes(i))s.p.push(i)}})}
+ if(id==='revise'){const f=()=>{const q=$('#gs').value.trim().toLowerCase(),h=G.filter(t=>(t[0]+t[1]+t[2]).toLowerCase().includes(q));$('#gc').textContent=h.length?`${h.length} terms`:'No term matches. Try a shorter word.';$('#gl').innerHTML=h.map(t=>`<div><dt>${t[0]}</dt><dd>${t[1]}</dd><dd>${t[2]} ${link(t[3])}</dd></div>`).join('');S.gs=$('#gs').value;save()};$('#gs').value=S.gs||'';$('#gs').oninput=f;f()}
+ scrollTo(0,0);
+}
+addEventListener('hashchange',show);
+addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest?.('input,select,summary'))return;const i=ORDER.indexOf(location.hash.slice(1)||'home');if(e.key==='ArrowRight'&&ORDER[i+1])location.hash=ORDER[i+1];if(e.key==='ArrowLeft'&&i>0)location.hash=ORDER[i-1]});
+show();
+}
+</script>
+</body>
+</html>
